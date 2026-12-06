@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+*.log
+
+# macOS
+.DS_Store
+
+# Env / secrets
+.env
+.env.local
+
+# Editor
+.vscode/
+.idea/
