@@ -20,8 +20,8 @@ header{position:relative;z-index:2;display:flex;gap:10px;align-items:center;just
 .pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .big{font-size:88px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
-h1,h2{margin:.2em 0}h1{font-size:40px}h2{font-size:30px}
-.chip{display:inline-block;background:var(--y);color:#2b2d42;border:3px solid var(--line);border-radius:99px;padding:2px 14px;font-size:16px;font-weight:600}
+h1,h2{margin:.2em 0}h1{font-size:36px}h2{font-size:28px}
+.chip{display:inline-block;background:var(--y);color:#2b2d42;border:3px solid var(--line);border-radius:99px;padding:2px 14px;font-size:16px;font-weight:600;margin:2px}
 ul.pts{list-style:none;padding:0;margin:14px 0}
 ul.pts li{background:var(--bg1);border:3px solid var(--line);border-radius:18px;padding:10px 16px;margin:10px 0;animation:slide .5s both}
 @keyframes slide{from{transform:translateX(-60px);opacity:0}}
@@ -42,7 +42,7 @@ input[type=text],textarea,select{font:inherit;width:100%;padding:10px 14px;borde
 .bit{position:fixed;font-size:26px;pointer-events:none;z-index:99;animation:fly 1s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:4px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-#bar select{width:auto;max-width:220px}
+#bar select{width:auto;max-width:260px}
 #roster{display:flex;flex-wrap:wrap;gap:6px;width:100%;justify-content:center;font-size:14px}
 #roster span{background:var(--bg1);border:2px solid var(--line);border-radius:99px;padding:1px 10px}
 #modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
@@ -82,10 +82,10 @@ pre{white-space:pre-wrap;background:var(--bg1);border:3px solid var(--line);bord
 .hs{background:#ffe066;color:#222;border-radius:6px;padding:0 4px;cursor:pointer;box-shadow:0 0 0 3px #ff922b;animation:pulse 1.2s infinite}.hs.found{background:#ff8787;animation:none;box-shadow:none}
 .anat .hs{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px #ff922b55}}
 .tgr{cursor:pointer;user-select:none}
-.arena{position:relative;height:340px;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(#a5d8ff,#e7f5ff)}
-.fm{position:absolute;bottom:-60px;background:#fff;color:#222;border:3px solid var(--line);border-radius:14px;padding:6px 10px;font-size:15px;max-width:260px;cursor:pointer;animation:rise 6s linear forwards}@keyframes rise{to{transform:translateY(-440px)}}.fm.bad{background:#ff8787}
+.arena{position:relative;height:360px;border:4px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(#a5d8ff,#e7f5ff)}
+.fm{position:absolute;bottom:-70px;background:#fff;color:#222;border:3px solid var(--line);border-radius:14px;padding:6px 10px;font-size:14px;max-width:300px;cursor:pointer;animation:rise 6.5s linear forwards}@keyframes rise{to{transform:translateY(-460px)}}.fm.bad{background:#ff8787}
 .wg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;margin:12px auto}.hole{height:90px;border-radius:50%;font-size:46px;background:#8d6e63;border:4px solid var(--line);padding:0}
-.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mc{min-height:90px;font-size:14px;padding:6px;background:var(--bg1);color:var(--ink)}.mc.on{background:var(--y);color:#2b2d42}.mc.ok{background:var(--g);color:#103}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mc{min-height:95px;font-size:13px;padding:6px;background:var(--bg1);color:var(--ink)}.mc.on{background:var(--y);color:#2b2d42}.mc.ok{background:var(--g);color:#103}
 .nm{animation:none!important}
 </style></head>
 <body>
@@ -181,19 +181,6 @@ const NN={
 "Five Social Media Safety Rules":["Go quickly through the five rules and link each to earlier slides (privacy, strangers, kindness).","“Which rule is hardest to follow and why?”","Most apps have a <b>minimum age of 13</b>, so ask parents before joining. Review privacy settings every few months, and think before posting: <b>T.H.I.N.K.</b> (True, Helpful, Inspiring, Necessary, Kind).","Students pick their top rule and explain it in one sentence."],
 "Final Recap: 5 Golden Rules":["Ask students to say the five rules aloud, then move to the games.","“Which one rule would you teach your younger sibling?”","Final message: security is a habit, not a one-time task. When something feels wrong, STOP, don’t click, and tell a trusted adult. Mention <b>cybercrime.gov.in</b> and helpline <b>1930</b> for serious online fraud.","Quick echo round: each student gives one rule."]
 };
-const G1=[{q:"📱 “CONGRATULATIONS! You won a FREE iPhone! Click bit.ly/w1n-now within 10 minutes to claim!”",a:0,e:"Fake prize + link + urgency = phishing!"},{q:"📚 “Hi from the school library: your book is due on Friday. Please return it to the desk. – Ms. Rao”",a:1,e:"No link, no rush, no private info asked – looks real."},{q:"🏦 “Your bank account is BLOCKED! Send your OTP and PIN now to unlock it.”",a:0,e:"Banks NEVER ask for your OTP or PIN. Impersonation + urgency!"}].map(x=>({...x,o:["🎣 Phishing!","✅ Real"]}));
-const G2=[["Using a long, unique password for every app",0],["Telling a new online “friend” your home address",1],["Downloading a free game from a pop-up ad",1],["Setting your social media account to private",0],["Telling an adult when someone online makes you uncomfortable",0]].map(x=>({q:x[0],a:x[1],o:["✅ SAFE","⚠️ UNSAFE"],e:x[1]?"Unsafe – protect your privacy and devices!":"Safe – great habit!"}));
-const G3=[{q:"🕵️ Which password is the STRONGEST?",o:["rahul2012","Password123","Tr33!Sunset#Bike9","qwerty"],a:2,e:"Long, mixes letters, numbers and symbols, and has no personal info."}];
-const G4=[["What does MFA add to your account?",["A second lock 🔐","Free games","Faster internet","A bigger screen"],0],["Ransomware is…",["Software that locks your files and demands money","A cleaning tool","A WiFi booster","A video game"],0],["A stranger with no mutual friends sends you a request. You…",["Accept right away","Ignore/block and tell an adult","Share your number"],1],["Which one is personal information?",["Your home address","Your favourite colour","A cartoon name","The weather"],0],["“Urgent! Click now or your account will be deleted!” is a sign of…",["Phishing","Good news","Homework","Antivirus"],0]].map(x=>({q:x[0],o:x[1],a:x[2],e:x[2]==0?"Spot on! 🎉":"Safety first! ✔️"}));
-const QA=[["What is cybersecurity? / ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਕੀ ਹੈ?",["Playing computer games / ਕੰਪਿਊਟਰ ਗੇਮਾਂ ਖੇਡਣਾ","Protecting computers, networks and information / ਕੰਪਿਊਟਰਾਂ, ਨੈੱਟਵਰਕਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਦੀ ਰੱਖਿਆ ਕਰਨਾ","Creating websites / ਵੈੱਬਸਾਈਟਾਂ ਬਣਾਉਣਾ","Installing applications / ਐਪਲੀਕੇਸ਼ਨਾਂ ਇੰਸਟਾਲ ਕਰਨਾ"],1],["What should you do if someone asks for your OTP? / ਜੇ ਕੋਈ ਤੁਹਾਡਾ OTP ਮੰਗੇ ਤਾਂ ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",["Share it / ਸਾਂਝਾ ਕਰ ਦਿਓ","Send a screenshot / ਸਕ੍ਰੀਨਸ਼ਾਟ ਭੇਜੋ","Never share it / ਕਦੇ ਸਾਂਝਾ ਨਾ ਕਰੋ","Post it online / ਆਨਲਾਈਨ ਪੋਸਟ ਕਰੋ"],2],["What is phishing? / ਫਿਸ਼ਿੰਗ ਕੀ ਹੈ?",["A computer programming language / ਕੰਪਿਊਟਰ ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ","A technique used to trick people into revealing information / ਲੋਕਾਂ ਨੂੰ ਧੋਖੇ ਨਾਲ ਜਾਣਕਾਰੀ ਦੱਸਣ ਲਈ ਮਜਬੂਰ ਕਰਨ ਦਾ ਤਰੀਕਾ","A type of computer hardware / ਕੰਪਿਊਟਰ ਹਾਰਡਵੇਅਰ ਦੀ ਇੱਕ ਕਿਸਮ","A social media platform / ਇੱਕ ਸੋਸ਼ਲ ਮੀਡੀਆ ਪਲੇਟਫਾਰਮ"],1],["Which is the safest password practice? / ਪਾਸਵਰਡ ਦਾ ਸਭ ਤੋਂ ਸੁਰੱਖਿਅਤ ਤਰੀਕਾ ਕਿਹੜਾ ਹੈ?",["Using your name and birth year / ਆਪਣਾ ਨਾਮ ਅਤੇ ਜਨਮ ਸਾਲ ਵਰਤਣਾ","Using the same password everywhere / ਹਰ ਥਾਂ ਇੱਕੋ ਪਾਸਵਰਡ ਵਰਤਣਾ","Using long, unique passwords / ਲੰਬੇ ਅਤੇ ਵਿਲੱਖਣ ਪਾਸਵਰਡ ਵਰਤਣਾ","Sharing passwords with friends / ਦੋਸਤਾਂ ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝੇ ਕਰਨਾ"],2],["What is malware? / ਮਾਲਵੇਅਰ ਕੀ ਹੈ?",["Malicious software / ਨੁਕਸਾਨਦੇਹ ਸਾਫਟਵੇਅਰ","An antivirus / ਇੱਕ ਐਂਟੀਵਾਇਰਸ","A web browser / ਇੱਕ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ","A computer processor / ਕੰਪਿਊਟਰ ਪ੍ਰੋਸੈਸਰ"],0]];
-const QB=[
-{h:`<b>🎁 SMS</b><small>From: +91-98xxx-WIN</small>🎉 YOU WON ₹50,000! Click <u>http://win-prize.xyz</u> now to claim!<br>🎉 ਤੁਸੀਂ ₹50,000 ਜਿੱਤ ਗਏ! ਇਨਾਮ ਲੈਣ ਲਈ ਹੁਣੇ ਕਲਿੱਕ ਕਰੋ!`,w:["You never entered, and it asks you to click a link / ਤੁਸੀਂ ਹਿੱਸਾ ਨਹੀਂ ਲਿਆ, ਅਤੇ ਇਹ ਲਿੰਕ ’ਤੇ ਕਲਿੱਕ ਕਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ","It has emojis / ਇਸ ਵਿੱਚ ਇਮੋਜੀ ਹਨ","It is a long message / ਇਹ ਲੰਬਾ ਸੁਨੇਹਾ ਹੈ"],wa:0,ac:["Click quickly before it expires / ਖ਼ਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਜਲਦੀ ਕਲਿੱਕ ਕਰੋ","Don’t click – delete/report it and tell an adult / ਕਲਿੱਕ ਨਾ ਕਰੋ – ਮਿਟਾਓ/ਰਿਪੋਰਟ ਕਰੋ ਅਤੇ ਕਿਸੇ ਵੱਡੇ ਨੂੰ ਦੱਸੋ","Forward it to all friends / ਸਾਰੇ ਦੋਸਤਾਂ ਨੂੰ ਅੱਗੇ ਭੇਜੋ"],aa:1},
-{h:`<b>✉️ Email</b><small>From: principal@sch00l-admin.xyz</small>Dear student, your account will close today. Reply with your password to keep it.<br>ਪਿਆਰੇ ਵਿਦਿਆਰਥੀ, ਤੁਹਾਡਾ ਖਾਤਾ ਅੱਜ ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਇਸਨੂੰ ਚਾਲੂ ਰੱਖਣ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਭੇਜੋ।`,w:["It is polite / ਇਹ ਨਿਮਰਤਾ ਨਾਲ ਲਿਖਿਆ ਹੈ","Odd email address and it asks for your password / ਅਜੀਬ ਈਮੇਲ ਪਤਾ ਅਤੇ ਇਹ ਪਾਸਵਰਡ ਮੰਗਦਾ ਹੈ","It mentions school / ਇਸ ਵਿੱਚ ਸਕੂਲ ਦਾ ਜ਼ਿਕਰ ਹੈ"],wa:1,ac:["Reply with the password / ਪਾਸਵਰਡ ਭੇਜ ਕੇ ਜਵਾਬ ਦਿਓ","Don’t reply – tell your teacher and report it / ਜਵਾਬ ਨਾ ਦਿਓ – ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ ਅਤੇ ਰਿਪੋਰਟ ਕਰੋ","Click all links inside / ਅੰਦਰਲੇ ਸਾਰੇ ਲਿੰਕਾਂ ’ਤੇ ਕਲਿੱਕ ਕਰੋ"],aa:1},
-{h:`<b>🪟 Pop-up</b><small>Alert!!!</small>⚠️ Your computer is SLOW! Download <u>SpeedBoost.exe</u> NOW!<br>⚠️ ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੌਲੀ ਹੈ! SpeedBoost.exe ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ!`,w:["It has bright colours / ਇਸ ਦੇ ਰੰਗ ਚਮਕਦਾਰ ਹਨ","Scary pop-up pushing an unknown app / ਡਰਾਉਣਾ ਪੌਪ-ਅੱਪ ਜੋ ਅਣਜਾਣ ਐਪ ਲਈ ਜ਼ੋਰ ਪਾਉਂਦਾ ਹੈ","It has a button / ਇਸ ਵਿੱਚ ਇੱਕ ਬਟਨ ਹੈ"],wa:1,ac:["Download it fast / ਜਲਦੀ ਡਾਊਨਲੋਡ ਕਰੋ","Install and see what happens / ਇੰਸਟਾਲ ਕਰਕੇ ਦੇਖੋ ਕੀ ਹੁੰਦਾ ਹੈ","Close it, don’t download, tell an adult / ਇਸਨੂੰ ਬੰਦ ਕਰੋ, ਡਾਊਨਲੋਡ ਨਾ ਕਰੋ, ਕਿਸੇ ਵੱਡੇ ਨੂੰ ਦੱਸੋ"],aa:2}];
-const QC=[
-{q:"🕵️ A stranger on Instagram asks for your school name, home address and phone number. What should you do and why? / ਇੰਸਟਾਗ੍ਰਾਮ ’ਤੇ ਕੋਈ ਅਜਨਬੀ ਤੁਹਾਡੇ ਸਕੂਲ ਦਾ ਨਾਮ, ਘਰ ਦਾ ਪਤਾ ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ ਮੰਗਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਅਤੇ ਕਿਉਂ?",g:[/(not|never|don.?t|no)\b.*(share|give|tell|send|reply)|refuse|ignore|block|report|ਨਾ ?(ਦੱਸ|ਦਿ|ਭੇਜ|ਸਾਂਝ)|ਬਲੌਕ|ਰਿਪੋਰਟ|ਅਣਗੌਲ/i,/parent|teacher|adult|trusted|elder|guardian|ਮਾਪ|ਮਾਤਾ|ਅਧਿਆਪਕ|ਵੱਡੇ|ਭਰੋਸੇ/i,/stranger|unsafe|danger|private|personal|privacy|steal|harm|misuse|identity|fake|bad|ਅਜਨਬੀ|ਖ਼ਤਰ|ਨਿੱਜੀ|ਚੋਰੀ|ਨੁਕਸਾਨ|ਧੋਖ|ਅਸੁਰੱਖਿਅਤ/i]},
-{q:"💬 A friend messages: “Send me your account password quickly. I need to check something.” What should you do? / ਇੱਕ ਦੋਸਤ ਸੁਨੇਹਾ ਭੇਜਦਾ ਹੈ: “ਆਪਣੇ ਖਾਤੇ ਦਾ ਪਾਸਵਰਡ ਜਲਦੀ ਭੇਜ। ਮੈਨੂੰ ਕੁਝ ਚੈੱਕ ਕਰਨਾ ਹੈ।” ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",g:[/(not|never|don.?t|no)\b.*(share|give|tell|send)|refuse|say no|ਨਾ ?(ਦੱਸ|ਦਿ|ਭੇਜ|ਸਾਂਝ)|ਇਨਕਾਰ/i,/call|ask|confirm|verify|check|in person|real friend|talk|ਫ਼ੋਨ|ਪੁੱਛ|ਪੁਸ਼ਟੀ|ਗੱਲ/i,/hack|fake|someone else|impersonat|parent|adult|teacher|report|change.*password|private|secret|ਹੈਕ|ਨਕਲੀ|ਕੋਈ ਹੋਰ|ਮਾਪ|ਅਧਿਆਪਕ|ਰਿਪੋਰਟ|ਪਾਸਵਰਡ ਬਦਲ|ਗੁਪਤ|ਨਿੱਜੀ/i]}];
-const QD=[/strong|long|unique|password|ਮਜ਼ਬੂਤ|ਪਾਸਵਰਡ/i,/not share|never share|don.?t share|personal|otp|private|privacy|ਸਾਂਝ|ਨਿੱਜੀ|ਗੋਪਨੀਅ/i,/link|click|phish|suspicious|email|ਲਿੰਕ|ਕਲਿੱਕ|ਸ਼ੱਕੀ|ਈਮੇਲ/i,/mfa|two.?(step|factor)|2fa|ਦੋ-?ਪੜਾ/i,/antivirus|update|official|download|malware|ਐਂਟੀਵਾਇਰਸ|ਅੱਪਡੇਟ|ਡਾਊਨਲੋਡ/i,/report|tell.*(adult|parent|teacher)|trusted|ਰਿਪੋਰਟ|ਮਾਪ|ਅਧਿਆਪਕ|ਵੱਡੇ/i,/stranger|unknown|block|ਅਜਨਬੀ|ਅਣਜਾਣ|ਬਲੌਕ/i,/settings|private account|ਸੈਟਿੰਗ|ਪ੍ਰਾਈਵੇਟ/i];
 
 let role="student",room=null,dl=null,idx=0,ep=0,synced=false,peers=[];
 /* Live hosting (server.js) state: teacher PIN, the student join code, the socket */
@@ -206,14 +193,14 @@ const tm=rd("cht");if(tm){ep=tm.ep||0;idx=tm.idx||0}
    reset or a dropped connection cannot throw them away, and server.js keeps its own copy too. */
 let V=rd("chv")||{};
 const vkey=(n,e)=>String(n||"").toLowerCase()+"|"+e;
-function vput(name,e,sc,tx){if(!name||!sc||sc.A==null)return;
+function vput(name,e,sc,tx){if(!name||!sc||(sc.A==null&&sc.A2==null))return;
  V[vkey(name,e)]={n:name,e:e,sc,tx:tx||[],ts:Date.now()};wr("chv",V);wr("chn",name);
  const ks=Object.keys(V);if(ks.length>300)ks.map(k=>[k,(V[k]||{}).ts||0]).sort((a,b)=>a[1]-b[1]).slice(0,ks.length-300).forEach(([k])=>delete V[k]);
  wr("chv",V)}
 const vget=(n,e)=>V[vkey(n,e)];
 const vmine=e=>Object.keys(V).map(k=>V[k]).filter(p=>p&&(e==null||p.e===e)).sort((a,b)=>(b.ts||0)-(a.ts||0));
 function save(){if(role=="teacher"){wr("cht",{ep,idx});return}wr("chs",st);vput(st.name,st.ep,st.sc,st.tx);
- const p={n:st.name,e:st.ep,sc:st.sc,tx:st.tx,raw:(st.sc&&st.sc.A!=null)?report(st.name,st.sc,st.tx):""};
+ const p={n:st.name,e:st.ep,sc:st.sc,tx:st.tx,raw:(st.sc&&(st.sc.A!=null||st.sc.A2!=null))?report(st.name,st.sc,st.tx):""};
  if(room)room.presence(p).catch(()=>{});
  else if(live&&sock&&sock.readyState==1)sock.send(JSON.stringify({t:"pres",p}))}   /* live hosting: hand the result to the server */
 const lv=t=>t>=17?["Excellent","Strong understanding","🏆"]:t>=14?["Good","Understands most concepts","🌟"]:t>=10?["Average","Needs some improvement","👍"]:["Needs attention","Requires additional teaching","📚"];
@@ -254,70 +241,235 @@ Object.assign(XX,{
 "Final Recap: 5 Golden Rules":fcs([["1️⃣ Protect your personal information","Keep name, address, phone, school private"],["2️⃣ Strong, unique passwords","Long, mixed, never reused"],["3️⃣ Never trust suspicious links","Stop · Think · Don’t click"],["4️⃣ Never download unknown files","Trusted sources only"],["5️⃣ Report bullying and suspicious activity","Tell a trusted adult"]])+`<div class="def">🏆 You’re a Cyber Hero! Now let’s play!</div>`
 });
 const FV=new Set(["What is Cybersecurity?","Why is it Important?","Who are Hackers?","What is a Digital Footprint?","What is Personal Information?","What is Oversharing?","Online Privacy Rules","What Makes a Password Strong?","What is an OTP?","What is Phishing?","Common Warning Signs","What Should You Do?","What is Malware?","How does Malware Enter?","How to Stay Safe from Malware","What is Cyberbullying?","What Should You Do if Bullied?","Five Social Media Safety Rules","Final Recap: 5 Golden Rules"]);
+/* ---------------- BILINGUAL GAMES DATA (ENGLISH / PUNJABI) ---------------- */
+const G1=[
+{q:"📱 “CONGRATULATIONS! You won a FREE iPhone! Click bit.ly/w1n-now within 10 minutes to claim!” / “ਵਧਾਈਆਂ! ਤੁਸੀਂ ਮੁਫ਼ਤ iPhone ਜਿੱਤਿਆ ਹੈ! ਲੈਣ ਲਈ 10 ਮਿੰਟਾਂ ਵਿੱਚ bit.ly/w1n-now ’ਤੇ ਕਲਿੱਕ ਕਰੋ!”",a:0,e:"Fake prize + link + urgency = phishing! / ਨਕਲੀ ਇਨਾਮ + ਲਿੰਕ + ਜਲਦਬਾਜ਼ੀ = ਫਿਸ਼ਿੰਗ!"},
+{q:"📚 “Hi from the school library: your book is due on Friday. Please return it to the desk. – Ms. Rao” / “ਸਕੂਲ ਲਾਇਬ੍ਰੇਰੀ ਵੱਲੋਂ ਸੁਨੇਹਾ: ਤੁਹਾਡੀ ਕਿਤਾਬ ਸ਼ੁੱਕਰਵਾਰ ਨੂੰ ਵਾਪਸ ਕਰਨੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਡੈਸਕ ’ਤੇ ਜਮ੍ਹਾਂ ਕਰਵਾਓ।”",a:1,e:"No link, no rush, no private info asked – looks real. / ਕੋਈ ਲਿੰਕ ਨਹੀਂ, ਕੋਈ ਜਲਦੀ ਨਹੀਂ, ਕੋਈ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਮੰਗੀ – ਅਸਲੀ ਲੱਗਦਾ ਹੈ।"},
+{q:"🏦 “Your bank account is BLOCKED! Send your OTP and PIN now to unlock it.” / “ਤੁਹਾਡਾ ਬੈਂਕ ਖਾਤਾ ਬਲੌਕ ਹੋ ਗਿਆ ਹੈ! ਖੋਲ੍ਹਣ ਲਈ ਹੁਣੇ ਆਪਣਾ OTP ਅਤੇ PIN ਭੇਜੋ।”",a:0,e:"Banks NEVER ask for your OTP or PIN. Impersonation + urgency! / ਬੈਂਕ ਕਦੇ ਵੀ ਤੁਹਾਡਾ OTP ਜਾਂ PIN ਨਹੀਂ ਮੰਗਦੇ। ਨਕਲ + ਜਲਦਬਾਜ਼ੀ!"}
+].map(x=>({...x,o:["🎣 Phishing! / ਫਿਸ਼ਿੰਗ!","✅ Real / ਅਸਲੀ"]}));
+
+const G2=[
+["Using a long, unique password for every app / ਹਰ ਐਪ ਲਈ ਲੰਬਾ ਅਤੇ ਵਿਲੱਖਣ ਪਾਸਵਰਡ ਵਰਤਣਾ",0],
+["Telling a new online “friend” your home address / ਨਵੇਂ ਆਨਲਾਈਨ “ਦੋਸਤ” ਨੂੰ ਆਪਣੇ ਘਰ ਦਾ ਪਤਾ ਦੱਸਣਾ",1],
+["Downloading a free game from a pop-up ad / ਪੌਪ-ਅੱਪ ਵਿਗਿਆਪਨ ਤੋਂ ਮੁਫ਼ਤ ਗੇਮ ਡਾਊਨਲੋਡ ਕਰਨਾ",1],
+["Setting your social media account to private / ਆਪਣੇ ਸੋਸ਼ਲ ਮੀਡੀਆ ਖਾਤੇ ਨੂੰ ਪ੍ਰਾਈਵੇਟ ਰੱਖਣਾ",0],
+["Telling an adult when someone online makes you uncomfortable / ਜਦੋਂ ਆਨਲਾਈਨ ਕੋਈ ਤੁਹਾਨੂੰ ਪਰੇਸ਼ਾਨ ਕਰੇ ਤਾਂ ਕਿਸੇ ਵੱਡੇ ਨੂੰ ਦੱਸਣਾ",0]
+].map(x=>({q:x[0],a:x[1],o:["✅ SAFE / ਸੁਰੱਖਿਅਤ","⚠️ UNSAFE / ਅਸੁਰੱਖਿਅਤ"],e:x[1]?"Unsafe – protect your privacy and devices! / ਅਸੁਰੱਖਿਅਤ – ਆਪਣੀ ਗੋਪਨੀਯਤਾ ਅਤੇ ਡਿਵਾਈਸਾਂ ਦੀ ਰੱਖਿਆ ਕਰੋ!":"Safe – great habit! / ਸੁਰੱਖਿਅਤ – ਬਹੁਤ ਵਧੀਆ ਆਦਤ!"}));
+
+const G3=[{
+q:"🕵️ Which password is the STRONGEST? / ਕਿਹੜਾ ਪਾਸਵਰਡ ਸਭ ਤੋਂ ਮਜ਼ਬੂਤ ਹੈ?",
+o:["rahul2012","Password123","Tr33!Sunset#Bike9","qwerty"],
+a:2,
+e:"Long, mixes letters, numbers and symbols, and has no personal info. / ਲੰਬਾ ਹੈ, ਅੱਖਰ, ਅੰਕ ਅਤੇ ਚਿੰਨ੍ਹ ਮਿਲੇ ਹੋਏ ਹਨ, ਅਤੇ ਕੋਈ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੈ।"
+}];
+
+const G4=[
+["What does MFA add to your account? / MFA ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਕੀ ਜੋੜਦਾ ਹੈ?",["A second lock 🔐 / ਦੂਜਾ ਤਾਲਾ 🔐","Free games / ਮੁਫ਼ਤ ਗੇਮਾਂ","Faster internet / ਤੇਜ਼ ਇੰਟਰਨੈੱਟ","A bigger screen / ਵੱਡੀ ਸਕ੍ਰੀਨ"],0],
+["Ransomware is… / ਰੈਨਸਮਵੇਅਰ (Ransomware) ਕੀ ਹੈ…",["Software that locks your files and demands money / ਸਾਫਟਵੇਅਰ ਜੋ ਫਾਈਲਾਂ ਲੌਕ ਕਰਕੇ ਪੈਸੇ ਮੰਗਦਾ ਹੈ","A cleaning tool / ਸਫ਼ਾਈ ਕਰਨ ਵਾਲਾ ਟੂਲ","A WiFi booster / ਵਾਈ-ਫਾਈ ਬੂਸਟਰ","A video game / ਇੱਕ ਵੀਡੀਓ ਗੇਮ"],0],
+["A stranger with no mutual friends sends you a request. You… / ਬਿਨਾਂ ਸਾਂਝੇ ਦੋਸਤਾਂ ਵਾਲਾ ਅਜਨਬੀ ਫ੍ਰੈਂਡ ਰਿਕੁਐਸਟ ਭੇਜਦਾ ਹੈ। ਤੁਸੀਂ…",["Accept right away / ਤੁਰੰਤ ਸਵੀਕਾਰ ਕਰੋਗੇ","Ignore/block and tell an adult / ਅਣਗੌਲਿਆ/ਬਲੌਕ ਕਰੋਗੇ ਅਤੇ ਵੱਡੇ ਨੂੰ ਦੱਸੋਗੇ","Share your number / ਆਪਣਾ ਨੰਬਰ ਸਾਂਝਾ ਕਰੋਗੇ"],1],
+["Which one is personal information? / ਇਹਨਾਂ ਵਿੱਚੋਂ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਕਿਹੜੀ ਹੈ?",["Your home address / ਤੁਹਾਡੇ ਘਰ ਦਾ ਪਤਾ","Your favourite colour / ਤੁਹਾਡਾ ਮਨਪਸੰਦ ਰੰਗ","A cartoon name / ਕਾਰਟੂਨ ਦਾ ਨਾਮ","The weather / ਮੌਸਮ"],0],
+["“Urgent! Click now or your account will be deleted!” is a sign of… / “ਜ਼ਰੂਰੀ! ਹੁਣੇ ਕਲਿੱਕ ਕਰੋ ਨਹੀਂ ਤਾਂ ਖਾਤਾ ਮਿਟਾ ਦਿੱਤਾ ਜਾਵੇਗਾ!” ਕਿਸ ਦਾ ਸੰਕੇਤ ਹੈ…",["Phishing / ਫਿਸ਼ਿੰਗ","Good news / ਚੰਗੀ ਖ਼ਬਰ","Homework / ਹੋਮਵਰਕ","Antivirus / ਐਂਟੀਵਾਇਰਸ"],0]
+].map(x=>({q:x[0],o:x[1],a:x[2],e:x[2]==0?"Spot on! 🎉 / ਬਿਲਕੁਲ ਸਹੀ! 🎉":"Safety first! ✔️ / ਸੁਰੱਖਿਆ ਪਹਿਲਾਂ! ✔️"}));
 
 const rp=(g,b,e)=>Math.random()<.5?{o:[g,b],a:0,e}:{o:[b,g],a:1,e};
-const G5=[["Which is the REAL address of MyBank?",["https://www.mybank.com/login","https://www.mybank-secure-login.xyz","https://mybank.com.verify-now.xyz"],0],["Which is the REAL Instagram?",["http://www.instagrarn.com","https://www.instagram.com","https://www.1nstagram-login.net"],1],["Which is the REAL Google?",["https://www.g00gle.com","https://google.com.free-prize.xyz","https://www.google.com"],2],["Which is the real school portal (myschool.edu.in)?",["https://myschool.edu.in/login","https://myschool-edu.in.verify.xyz","http://myschool.edu.in.login-now.com"],0],["Which address has the real name shopzone.com?",["https://shopzone.com.deals-now.xyz","https://www.shopzone.com/cart","https://www.shopz0ne.com"],1]].map(x=>({q:"🔎 "+x[0],o:x[1],a:x[2],e:"Read the name right before the first “/”."}));
-const G6=[["Dog!Park#Sun84","ilovemydog"],["B1ue-Mango*Train7","Rahul2012"],["Cloud?Pencil42!Rain","qwerty123"],["k9#Lamp_Tiger!River2","P@ssw0rd"],["Tr33!Sunset#Bike9","12345678"]].map(x=>({q:"⚔️ Which password is STRONGER?",...rp(x[0],x[1],"Longer, mixed and not a common word wins!")}));
-const G11=[["@riya.sharrma_official · 3 posts · created 2 days ago · 0 mutual friends","@riya.sharma · 1,240 followers · 2 years of posts · 18 mutual friends"],["@coach.amit_official · 0 posts · DM: “send ₹500 for fees”","@coach.amit · school sports page · tagged in team photos"],["@giveaway_king99 · “FREE PHONE! Send OTP to win!”","@class7_news · posts class updates, 40 mutual friends"]].map(x=>({q:"🕵️ Which account is FAKE?",...rp(x[0],x[1],"New, empty, no mutual friends and asking for money or OTP = fake!")}));
-const G12=[["🎨 A drawing you made",0],["🏠 Your home address",1],["📍 Your live location",1],["🐶 A photo of your pet",0],["🔢 Your OTP",1],["📞 Your full name + phone number",1],["📖 A book review",0],["🏫 Your school ID card photo",1]].map(x=>({q:"Is it OK to post this publicly?<br><b>"+x[0]+"</b>",o:["✅ OK to share","🔒 Keep private"],a:x[1],e:x[1]?"Private! Protect your personal information.":"Fine – no personal details."}));
-const G16=[["A padlock 🔒 means a website is always honest.",1,"Myth: it only means the connection is encrypted."],["Banks never ask for your OTP.",0,"Fact!"],["All hackers are criminals.",1,"Myth: ethical hackers protect systems."],["Using one password everywhere is risky.",0,"Fact – one leak opens all accounts."],["Deleting a post removes it from the internet forever.",1,"Myth: screenshots and copies may exist."],["A free cracked game can hide malware.",0,"Fact!"]].map(x=>({q:x[0],o:["🧠 Fact","🙅 Myth"],a:x[1],e:x[2]}));
+const G5=[
+["Which is the REAL address of MyBank? / MyBank ਦਾ ਅਸਲੀ ਪਤਾ ਕਿਹੜਾ ਹੈ?",["https://www.mybank.com/login","https://www.mybank-secure-login.xyz","https://mybank.com.verify-now.xyz"],0],
+["Which is the REAL Instagram? / ਅਸਲੀ Instagram ਕਿਹੜਾ ਹੈ?",["http://www.instagrarn.com","https://www.instagram.com","https://www.1nstagram-login.net"],1],
+["Which is the REAL Google? / ਅਸਲੀ Google ਕਿਹੜਾ ਹੈ?",["https://www.g00gle.com","https://google.com.free-prize.xyz","https://www.google.com"],2],
+["Which is the real school portal (myschool.edu.in)? / ਅਸਲੀ ਸਕੂਲ ਪੋਰਟਲ (myschool.edu.in) ਕਿਹੜਾ ਹੈ?",["https://myschool.edu.in/login","https://myschool-edu.in.verify.xyz","http://myschool.edu.in.login-now.com"],0],
+["Which address has the real name shopzone.com? / ਕਿਸ ਪਤੇ ਵਿੱਚ ਅਸਲੀ ਨਾਮ shopzone.com ਹੈ?",["https://shopzone.com.deals-now.xyz","https://www.shopzone.com/cart","https://www.shopz0ne.com"],1]
+].map(x=>({q:"🔎 "+x[0],o:x[1],a:x[2],e:"Read the name right before the first “/”. / ਪਹਿਲੇ “/” ਤੋਂ ਬਿਲਕੁਲ ਪਹਿਲਾਂ ਵਾਲਾ ਨਾਮ ਪੜ੍ਹੋ।"}));
+
+const G6=[
+["Dog!Park#Sun84","ilovemydog"],
+["B1ue-Mango*Train7","Rahul2012"],
+["Cloud?Pencil42!Rain","qwerty123"],
+["k9#Lamp_Tiger!River2","P@ssw0rd"],
+["Tr33!Sunset#Bike9","12345678"]
+].map(x=>({q:"⚔️ Which password is STRONGER? / ਕਿਹੜਾ ਪਾਸਵਰਡ ਜ਼ਿਆਦਾ ਮਜ਼ਬੂਤ ਹੈ?",...rp(x[0],x[1],"Longer, mixed and not a common word wins! / ਲੰਬਾ, ਮਿਸ਼ਰਤ ਅਤੇ ਆਮ ਸ਼ਬਦ ਨਾ ਹੋਣ ਵਾਲਾ ਪਾਸਵਰਡ ਜਿੱਤਦਾ ਹੈ!")}));
+
+const G11=[
+["@riya.sharrma_official · 3 posts · created 2 days ago · 0 mutual friends / 3 ਪੋਸਟਾਂ · 2 ਦਿਨ ਪਹਿਲਾਂ ਬਣਿਆ · 0 ਸਾਂਝੇ ਦੋਸਤ","@riya.sharma · 1,240 followers · 2 years of posts · 18 mutual friends / 2 ਸਾਲਾਂ ਦੀਆਂ ਪੋਸਟਾਂ · 18 ਸਾਂਝੇ ਦੋਸਤ"],
+["@coach.amit_official · 0 posts · DM: “send ₹500 for fees” / 0 ਪੋਸਟਾਂ · ਸੁਨੇਹਾ: “ਫੀਸ ਲਈ ₹500 ਭੇਜੋ”","@coach.amit · school sports page · tagged in team photos / ਸਕੂਲ ਸਪੋਰਟਸ ਪੇਜ · ਟੀਮ ਫੋਟੋਆਂ ਵਿੱਚ ਟੈਗ"],
+["@giveaway_king99 · “FREE PHONE! Send OTP to win!” / “ਮੁਫ਼ਤ ਫ਼ੋਨ! ਜਿੱਤਣ ਲਈ OTP ਭੇਜੋ!”","@class7_news · posts class updates, 40 mutual friends / ਕਲਾਸ ਅਪਡੇਟਸ ਪੋਸਟ ਕਰਦਾ ਹੈ, 40 ਸਾਂਝੇ ਦੋਸਤ"]
+].map(x=>({q:"🕵️ Which account is FAKE? / ਕਿਹੜਾ ਖਾਤਾ ਨਕਲੀ (FAKE) ਹੈ?",...rp(x[0],x[1],"New, empty, no mutual friends and asking for money or OTP = fake! / ਨਵਾਂ, ਖਾਲੀ, ਬਿਨਾਂ ਸਾਂਝੇ ਦੋਸਤਾਂ ਵਾਲਾ ਅਤੇ ਪੈਸੇ ਜਾਂ OTP ਮੰਗਣ ਵਾਲਾ = ਨਕਲੀ!")}));
+
+const G12=[
+["🎨 A drawing you made / ਤੁਹਾਡੀ ਬਣਾਈ ਹੋਈ ਡਰਾਇੰਗ",0],
+["🏠 Your home address / ਤੁਹਾਡੇ ਘਰ ਦਾ ਪਤਾ",1],
+["📍 Your live location / ਤੁਹਾਡੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ",1],
+["🐶 A photo of your pet / ਤੁਹਾਡੇ ਪਾਲਤੂ ਜਾਨਵਰ ਦੀ ਫੋਟੋ",0],
+["🔢 Your OTP / ਤੁਹਾਡਾ OTP",1],
+["📞 Your full name + phone number / ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ + ਫ਼ੋਨ ਨੰਬਰ",1],
+["📖 A book review / ਕਿਤਾਬ ਦੀ ਸਮੀਖਿਆ",0],
+["🏫 Your school ID card photo / ਤੁਹਾਡੇ ਸਕੂਲ ਆਈ-ਕਾਰਡ ਦੀ ਫੋਟੋ",1]
+].map(x=>({q:"Is it OK to post this publicly? / ਕੀ ਇਹ ਜਨਤਕ ਤੌਰ ’ਤੇ ਪੋਸਟ ਕਰਨਾ ਠੀਕ ਹੈ?<br><b>"+x[0]+"</b>",o:["✅ OK to share / ਸਾਂਝਾ ਕਰਨਾ ਠੀਕ ਹੈ","🔒 Keep private / ਨਿੱਜੀ ਰੱਖੋ"],a:x[1],e:x[1]?"Private! Protect your personal information. / ਨਿੱਜੀ! ਆਪਣੀ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਦੀ ਰੱਖਿਆ ਕਰੋ।":"Fine – no personal details. / ਠੀਕ ਹੈ – ਕੋਈ ਨਿੱਜੀ ਵੇਰਵਾ ਨਹੀਂ ਹੈ।"}));
+
+const G16=[
+["A padlock 🔒 means a website is always honest. / ਤਾਲੇ 🔒 ਦਾ ਮਤਲਬ ਹੈ ਕਿ ਵੈੱਬਸਾਈਟ ਹਮੇਸ਼ਾ ਇਮਾਨਦਾਰ ਹੁੰਦੀ ਹੈ।",1,"Myth: it only means the connection is encrypted. / ਮਿੱਥ: ਇਸਦਾ ਮਤਲਬ ਸਿਰਫ਼ ਇਹ ਹੈ ਕਿ ਕਨੈਕਸ਼ਨ ਐਨਕ੍ਰਿਪਟਡ ਹੈ।"],
+["Banks never ask for your OTP. / ਬੈਂਕ ਕਦੇ ਵੀ ਤੁਹਾਡਾ OTP ਨਹੀਂ ਮੰਗਦੇ।",0,"Fact! / ਸੱਚ!"],
+["All hackers are criminals. / ਸਾਰੇ ਹੈਕਰ ਅਪਰਾਧੀ ਹੁੰਦੇ ਹਨ।",1,"Myth: ethical hackers protect systems. / ਮਿੱਥ: ਨੈਤਿਕ (White Hat) ਹੈਕਰ ਸਿਸਟਮਾਂ ਦੀ ਰੱਖਿਆ ਕਰਦੇ ਹਨ।"],
+["Using one password everywhere is risky. / ਹਰ ਥਾਂ ਇੱਕੋ ਪਾਸਵਰਡ ਵਰਤਣਾ ਖ਼ਤਰਨਾਕ ਹੈ।",0,"Fact – one leak opens all accounts. / ਸੱਚ – ਇੱਕ ਲੀਕ ਸਾਰੇ ਖਾਤੇ ਖੋਲ੍ਹ ਦਿੰਦਾ ਹੈ।"],
+["Deleting a post removes it from the internet forever. / ਪੋਸਟ ਡਿਲੀਟ ਕਰਨ ਨਾਲ ਇਹ ਇੰਟਰਨੈੱਟ ਤੋਂ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟ ਜਾਂਦੀ ਹੈ।",1,"Myth: screenshots and copies may exist. / ਮਿੱਥ: ਸਕ੍ਰੀਨਸ਼ਾਟ ਅਤੇ ਕਾਪੀਆਂ ਮੌਜੂਦ ਰਹਿ ਸਕਦੀਆਂ ਹਨ।"],
+["A free cracked game can hide malware. / ਮੁਫ਼ਤ ਕ੍ਰੈਕਡ (cracked) ਗੇਮ ਵਿੱਚ ਮਾਲਵੇਅਰ ਲੁਕਿਆ ਹੋ ਸਕਦਾ ਹੈ।",0,"Fact! / ਸੱਚ!"]
+].map(x=>({q:x[0],o:["🧠 Fact / ਸੱਚ","🙅 Myth / ਮਿੱਥ"],a:x[1],e:x[2]}));
+
 function fin(s,g,p){GT.forEach(clearInterval);GT=[];window.onHs=null;st.sc[g.k]=p;save();done(s,g.t,g.e,p,g.m)}
 const tmr=(g,n)=>`<span class="chip">${g.e} ${g.t}</span> <span class="chip" id="gt">⏱️ ${n}</span> <span class="chip" id="gp">⭐ 0</span>`;
 function tick(s,g,t,fn){GT.push(setInterval(()=>{t--;const e=$("#gt");if(e)e.textContent="⏱️ "+t;if(t<=0)fn()},1000))}
-function fisher(s,g){let p=0;s.innerHTML=`<div class="card pop">${tmr(g,25)}<p>Tap the 🎣 PHISHING messages! Don’t tap the real ones!</p><div class="arena" id="ar"></div></div>`;
- const M=[["🎁 You WON ₹50,000! Click now!",1],["🏦 Send OTP to unblock your account!",1],["📚 Library: book due Friday",0],["⏰ Last chance! Verify password in 5 min",1],["🏫 Class test tomorrow at 9",0],["👑 Prince needs your bank details",1],["🎮 Free gems! Enter login here",1],["🧑 Mom: Dinner at 8?",0]],ar=$("#ar");
- GT.push(setInterval(()=>{const m=M[Math.random()*M.length|0],d=document.createElement("div");d.className="fm";d.textContent=m[0];d.style.left=Math.random()*55+"%";d.style.animationDuration=(5+Math.random()*3)+"s";
-  d.onclick=()=>{if(d.dead)return;d.dead=1;if(m[1]){p++;boom(d);d.remove()}else{p=Math.max(0,p-1);d.classList.add("bad");setTimeout(()=>d.remove(),300)}$("#gp").textContent="⭐ "+p};ar.appendChild(d);setTimeout(()=>d.remove(),8000)},800));
+
+function fisher(s,g){let p=0;s.innerHTML=`<div class="card pop">${tmr(g,25)}<p>Tap the 🎣 PHISHING messages! Don’t tap the real ones! / 🎣 ਫਿਸ਼ਿੰਗ ਸੁਨੇਹਿਆਂ ’ਤੇ ਟੈਪ ਕਰੋ! ਅਸਲੀ ਸੁਨੇਹਿਆਂ ’ਤੇ ਟੈਪ ਨਾ ਕਰੋ!</p><div class="arena" id="ar"></div></div>`;
+ const M=[
+ ["🎁 You WON ₹50,000! Click now! / ਤੁਸੀਂ ₹50,000 ਜਿੱਤੇ! ਹੁਣੇ ਕਲਿੱਕ ਕਰੋ!",1],
+ ["🏦 Send OTP to unblock your account! / ਖਾਤਾ ਖੋਲ੍ਹਣ ਲਈ OTP ਭੇਜੋ!",1],
+ ["📚 Library: book due Friday / ਲਾਇਬ੍ਰੇਰੀ: ਕਿਤਾਬ ਸ਼ੁੱਕਰਵਾਰ ਦੇਣੀ ਹੈ",0],
+ ["⏰ Last chance! Verify password in 5 min / ਆਖਰੀ ਮੌਕਾ! 5 ਮਿੰਟ ਵਿੱਚ ਪਾਸਵਰਡ ਭਰੋ",1],
+ ["🏫 Class test tomorrow at 9 / ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ ਕਲਾਸ ਟੈਸਟ ਹੈ",0],
+ ["👑 Prince needs your bank details / ਰਾਜਕੁਮਾਰ ਨੂੰ ਤੁਹਾਡੇ ਬੈਂਕ ਵੇਰਵੇ ਚਾਹੀਦੇ ਹਨ",1],
+ ["🎮 Free gems! Enter login here / ਮੁਫ਼ਤ ਜੈਮਸ! ਇੱਥੇ ਲੌਗਇਨ ਕਰੋ",1],
+ ["🧑 Mom: Dinner at 8? / ਮੰਮੀ: ਰਾਤ 8 ਵਜੇ ਖਾਣਾ ਖਾਓਗੇ?",0]
+ ],ar=$("#ar");
+ GT.push(setInterval(()=>{const m=M[Math.random()*M.length|0],d=document.createElement("div");d.className="fm";d.textContent=m[0];d.style.left=Math.random()*45+"%";d.style.animationDuration=(5.5+Math.random()*2.5)+"s";
+  d.onclick=()=>{if(d.dead)return;d.dead=1;if(m[1]){p++;boom(d);d.remove()}else{p=Math.max(0,p-1);d.classList.add("bad");setTimeout(()=>d.remove(),300)}$("#gp").textContent="⭐ "+p};ar.appendChild(d);setTimeout(()=>d.remove(),8500)},850));
  tick(s,g,25,()=>fin(s,g,Math.min(g.m,p)))}
-function whack(s,g){let p=0;s.innerHTML=`<div class="card pop">${tmr(g,20)}<p>Squash the 🦠 malware! Don’t hit your 🛡️ antivirus!</p><div class="wg">${"<button class='hole'></button>".repeat(9)}</div></div>`;
+
+function whack(s,g){let p=0;s.innerHTML=`<div class="card pop">${tmr(g,20)}<p>Squash the 🦠 malware! Don’t hit your 🛡️ antivirus! / 🦠 ਮਾਲਵੇਅਰ ਨੂੰ ਕੁਚਲੋ! ਆਪਣੇ 🛡️ ਐਂਟੀਵਾਇਰਸ ’ਤੇ ਸੱਟ ਨਾ ਮਾਰੋ!</p><div class="wg">${"<button class='hole'></button>".repeat(9)}</div></div>`;
  const hs_=[...s.querySelectorAll(".hole")];hs_.forEach(h=>h.onclick=()=>{if(!h.dataset.k)return;const b=h.dataset.k=="b";p=b?p+1:Math.max(0,p-1);if(b)boom(h);h.textContent=b?"💥":"😵";delete h.dataset.k;$("#gp").textContent="⭐ "+p});
  GT.push(setInterval(()=>{const h=hs_[Math.random()*9|0];if(h.dataset.k)return;const b=Math.random()<.7;h.dataset.k=b?"b":"s";h.textContent=b?"🦠":"🛡️";setTimeout(()=>{delete h.dataset.k;h.textContent=""},1000)},600));
  tick(s,g,20,()=>fin(s,g,Math.min(g.m,p)))}
-function memory(s,g){const P=[["🧫 Virus","Spreads through files"],["🔒 Ransomware","Locks files, wants money"],["🕵️ Spyware","Secretly watches you"],["🐴 Trojan","Looks like a useful app"],["🎣 Phishing","Fake message to steal info"],["🔐 MFA","A second lock for login"]];const cs=[];P.forEach((x,i)=>cs.push([i,x[0]],[i,x[1]]));cs.sort(()=>Math.random()-.5);let a=null,lock=0,mv=0,ok=0;
- s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span> <span class="chip" id="gp">Moves 0</span><p>Match each threat with its meaning!</p><div class="mg">${cs.map((c,i)=>`<button class="mc" data-i="${i}">❓</button>`).join("")}</div></div>`;
- s.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{if(lock||b.classList.contains("on"))return;b.classList.add("on");b.textContent=cs[b.dataset.i][1];if(a==null){a=b;return}mv++;$("#gp").textContent="Moves "+mv;
+
+function memory(s,g){const P=[
+ ["🧫 Virus / ਵਾਇਰਸ","Spreads through files / ਫਾਈਲਾਂ ਰਾਹੀਂ ਫੈਲਦਾ ਹੈ"],
+ ["🔒 Ransomware / ਰੈਨਸਮਵੇਅਰ","Locks files, wants money / ਫਾਈਲਾਂ ਲੌਕ ਕਰਕੇ ਪੈਸੇ ਮੰਗਦਾ ਹੈ"],
+ ["🕵️ Spyware / ਸਪਾਈਵੇਅਰ","Secretly watches you / ਚੋਰੀ-ਛਿਪੇ ਨਿਗਰਾਨੀ ਰੱਖਦਾ ਹੈ"],
+ ["🐴 Trojan / ਟ੍ਰੋਜਨ","Looks like a useful app / ਲਾਭਦਾਇਕ ਐਪ ਵਰਗਾ ਲੱਗਦਾ ਹੈ"],
+ ["🎣 Phishing / ਫਿਸ਼ਿੰਗ","Fake message to steal info / ਜਾਣਕਾਰੀ ਚੁਰਾਉਣ ਲਈ ਨਕਲੀ ਸੁਨੇਹਾ"],
+ ["🔐 MFA / ਐਮ.ਐਫ.ਏ","A second lock for login / ਲੌਗਇਨ ਲਈ ਦੂਜਾ ਤਾਲਾ"]
+ ];const cs=[];P.forEach((x,i)=>cs.push([i,x[0]],[i,x[1]]));cs.sort(()=>Math.random()-.5);let a=null,lock=0,mv=0,ok=0;
+ s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span> <span class="chip" id="gp">Moves / ਚਾਲਾਂ: 0</span><p>Match each threat with its meaning! / ਹਰੇਕ ਖ਼ਤਰੇ ਨੂੰ ਉਸਦੇ ਅਰਥ ਨਾਲ ਮਿਲਾਓ!</p><div class="mg">${cs.map((c,i)=>`<button class="mc" data-i="${i}">❓</button>`).join("")}</div></div>`;
+ s.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{if(lock||b.classList.contains("on"))return;b.classList.add("on");b.textContent=cs[b.dataset.i][1];if(a==null){a=b;return}mv++;$("#gp").textContent="Moves / ਚਾਲਾਂ: "+mv;
   if(cs[a.dataset.i][0]==cs[b.dataset.i][0]){a.classList.add("ok");b.classList.add("ok");a=null;if(++ok==6)setTimeout(()=>fin(s,g,Math.max(1,Math.min(8,14-mv))),700)}
   else{lock=1;const x=a;a=null;setTimeout(()=>{[x,b].forEach(z=>{z.classList.remove("on");z.textContent="❓"});lock=0},900)}})}
-function builder(s,g){const C=[["12+ characters",v=>v.length>=12],["UPPERCASE letter",v=>/[A-Z]/.test(v)],["lowercase letter",v=>/[a-z]/.test(v)],["A number",v=>/\d/.test(v)],["A symbol (!@#$…)",v=>/[^\w\s]/.test(v)],["No easy words (password, 1234, qwerty, names…)",v=>v&&!/password|1234|qwerty|abc|admin|name|rahul|love/i.test(v)]];
- s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span><h2>Build a strong password!</h2><p>(Use a made-up one, not your real password.)</p><input type="text" id="pw" placeholder="Type here…" autocomplete="off"><div id="cl"></div><p><button class="g" id="lk">🔒 Lock it in</button></p></div>`;
+
+function builder(s,g){const C=[
+ ["12+ characters / 12+ ਅੱਖਰ",v=>v.length>=12],
+ ["UPPERCASE letter / ਵੱਡਾ ਅੱਖਰ (A-Z)",v=>/[A-Z]/.test(v)],
+ ["lowercase letter / ਛੋਟਾ ਅੱਖਰ (a-z)",v=>/[a-z]/.test(v)],
+ ["A number / ਇੱਕ ਅੰਕ (0-9)",v=>/\d/.test(v)],
+ ["A symbol (!@#$…) / ਇੱਕ ਚਿੰਨ੍ਹ (!@#$…)",v=>/[^\w\s]/.test(v)],
+ ["No easy words (password, 1234, qwerty, names…) / ਕੋਈ ਸੌਖਾ ਸ਼ਬਦ ਜਾਂ ਨਾਮ ਨਹੀਂ",v=>v&&!/password|1234|qwerty|abc|admin|name|rahul|love/i.test(v)]
+ ];
+ s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span><h2>Build a strong password! / ਇੱਕ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਬਣਾਓ!</h2><p>(Use a made-up one, not your real password. / ਆਪਣਾ ਅਸਲੀ ਪਾਸਵਰਡ ਨਾ ਲਿਖੋ, ਕੋਈ ਨਵਾਂ ਬਣਾਓ।)</p><input type="text" id="pw" placeholder="Type here… / ਇੱਥੇ ਲਿਖੋ…" autocomplete="off"><div id="cl"></div><p><button class="g" id="lk">🔒 Lock it in / ਪੱਕਾ ਕਰੋ</button></p></div>`;
  const up=()=>{const v=$("#pw").value;$("#cl").innerHTML=C.map(c=>`<div class="it nm ${c[1](v)?"g":"r"}">${c[1](v)?"✅":"❌"} ${c[0]}</div>`).join("")};$("#pw").oninput=up;up();$("#lk").onclick=()=>{const v=$("#pw").value;fin(s,g,C.filter(c=>c[1](v)).length)}}
-function order(s,g){const S=["✋ Stop – don’t click anything","🤔 Think: look for warning signs","📸 Take a screenshot as proof","👩‍🏫 Tell a trusted adult","🗑️ Report and delete the message"];let k=0,w=0;const sh=S.map((x,i)=>[i,x]).sort(()=>Math.random()-.5);
- s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span><h2>Suspicious message! Tap the steps in the RIGHT order</h2><div class="opts">${sh.map(x=>`<button class="opt" data-i="${x[0]}">${x[1]}</button>`).join("")}</div></div>`;
+
+function order(s,g){const S=[
+ "✋ Stop – don’t click anything / ਰੁਕੋ – ਕਿਸੇ ਚੀਜ਼ ’ਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ",
+ "🤔 Think: look for warning signs / ਸੋਚੋ: ਚੇਤਾਵਨੀ ਦੇ ਸੰਕੇਤ ਲੱਭੋ",
+ "📸 Take a screenshot as proof / ਸਬੂਤ ਵਜੋਂ ਸਕ੍ਰੀਨਸ਼ਾਟ ਲਓ",
+ "👩‍🏫 Tell a trusted adult / ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਵੱਡੇ ਨੂੰ ਦੱਸੋ",
+ "🗑️ Report and delete the message / ਸੁਨੇਹੇ ਦੀ ਰਿਪੋਰਟ ਕਰੋ ਅਤੇ ਮਿਟਾ ਦਿਓ"
+ ];let k=0,w=0;const sh=S.map((x,i)=>[i,x]).sort(()=>Math.random()-.5);
+ s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t}</span><h2>Suspicious message! Tap the steps in the RIGHT order / ਸ਼ੱਕੀ ਸੁਨੇਹਾ! ਕਦਮਾਂ ਨੂੰ ਸਹੀ ਕ੍ਰਮ ਵਿੱਚ ਟੈਪ ਕਰੋ</h2><div class="opts">${sh.map(x=>`<button class="opt" data-i="${x[0]}">${x[1]}</button>`).join("")}</div></div>`;
  s.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(b.disabled)return;if(+b.dataset.i==k){b.disabled=true;b.classList.add("good");b.textContent=(k+1)+". "+b.textContent;boom(b);if(++k==S.length)setTimeout(()=>fin(s,g,Math.max(0,5-w)),600)}else{w++;b.classList.add("bad","shake");setTimeout(()=>b.classList.remove("bad","shake"),500)}})}
-function flags(s,g){let n=0;s.innerHTML=`<div class="card pop">${tmr(g,45).replace("⭐ 0","🚩 0/6")}<p>Find the 6 red flags in this fake email!</p>`+hsb(`<b>From: support@${hs("shopzone-help.xyz","Odd sender address – not the real company")}</b><br>${hs("Dear Customer","Generic greeting – they don’t know your name")},<br>${hs("URGENT! Your account will be blocked in 10 minutes","Urgency and threat")}.<br>You have also ${hs("won a FREE gift card","Reward that is too good to be true")}.<br>Log in here: ${hs("http://shopzone-verify.xyz/login","Suspicious link – the real name is shopzone-verify.xyz")}<br>Then ${hs("reply with your password and OTP","Asks for secrets – real companies never do")}.`)+`<p><button class="g" id="gd">I’m done ✔️</button></p></div>`;
+
+function flags(s,g){let n=0;s.innerHTML=`<div class="card pop">${tmr(g,45).replace("⭐ 0","🚩 0/6")}<p>Find the 6 red flags in this fake email! / ਇਸ ਨਕਲੀ ਈਮੇਲ ਵਿੱਚ 6 ਖ਼ਤਰੇ ਦੇ ਸੰਕੇਤ ਲੱਭੋ!</p>`+hsb(`<b>From: support@${hs("shopzone-help.xyz","Odd sender address – not the real company / ਅਜੀਬ ਭੇਜਣ ਵਾਲੇ ਦਾ ਪਤਾ – ਅਸਲੀ ਕੰਪਨੀ ਨਹੀਂ")}</b><br>${hs("Dear Customer","Generic greeting – they don’t know your name / ਆਮ ਸੰਬੋਧਨ – ਉਹ ਤੁਹਾਡਾ ਨਾਮ ਨਹੀਂ ਜਾਣਦੇ")},<br>${hs("URGENT! Your account will be blocked in 10 minutes","Urgency and threat / ਜਲਦਬਾਜ਼ੀ ਅਤੇ ਧਮਕੀ")}.<br>You have also ${hs("won a FREE gift card","Reward that is too good to be true / ਅਜਿਹਾ ਇਨਾਮ ਜੋ ਸੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ")}.<br>Log in here: ${hs("http://shopzone-verify.xyz/login","Suspicious link – the real name is shopzone-verify.xyz / ਸ਼ੱਕੀ ਲਿੰਕ – ਅਸਲੀ ਨਾਮ shopzone-verify.xyz ਹੈ")}<br>Then ${hs("reply with your password and OTP","Asks for secrets – real companies never do / ਗੁਪਤ ਜਾਣਕਾਰੀ ਮੰਗਦਾ ਹੈ – ਅਸਲੀ ਕੰਪਨੀਆਂ ਕਦੇ ਨਹੀਂ ਮੰਗਦੀਆਂ")}.`)+`<p><button class="g" id="gd">I’m done ✔️ / ਹੋ ਗਿਆ ✔️</button></p></div>`;
  window.onHs=()=>{n++;$("#gp").textContent="🚩 "+n+"/6";boom($("#gp"));if(n==6)fin(s,g,6)};$("#gd").onclick=()=>fin(s,g,n);tick(s,g,45,()=>fin(s,g,n))}
-function scr(s,g){const W=[["PHISHING","Fake messages that fish for your info 🎣"],["MALWARE","Malicious software 🦠"],["PASSWORD","A secret key for your account 🔑"],["PRIVACY","Deciding who sees your stuff 🔒"],["ANTIVIRUS","Software that fights malware 🦸"]];let k=0,p=0;
+
+function scr(s,g){const W=[
+ ["PHISHING","Fake messages that fish for your info 🎣 / ਨਕਲੀ ਸੁਨੇਹੇ ਜੋ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਚੁਰਾਉਂਦੇ ਹਨ 🎣"],
+ ["MALWARE","Malicious software 🦠 / ਨੁਕਸਾਨਦੇਹ ਸਾਫਟਵੇਅਰ 🦠"],
+ ["PASSWORD","A secret key for your account 🔑 / ਤੁਹਾਡੇ ਖਾਤੇ ਦੀ ਗੁਪਤ ਚਾਬੀ 🔑"],
+ ["PRIVACY","Deciding who sees your stuff 🔒 / ਇਹ ਤੈਅ ਕਰਨਾ ਕਿ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਕੌਣ ਦੇਖ ਸਕਦਾ ਹੈ 🔒"],
+ ["ANTIVIRUS","Software that fights malware 🦸 / ਸਾਫਟਵੇਅਰ ਜੋ ਮਾਲਵੇਅਰ ਨਾਲ ਲੜਦਾ ਹੈ 🦸"]
+ ];let k=0,p=0;
  const r=()=>{if(k>=W.length)return fin(s,g,p);const w=W[k][0];let sh=w;while(sh==w)sh=[...w].sort(()=>Math.random()-.5).join("");
-  s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t} · ${k+1}/5</span><h1 style="letter-spacing:6px">${sh}</h1><p>💡 ${W[k][1]}</p><input type="text" id="sw" placeholder="Unscramble the word!" autocomplete="off"><div class="fb"></div><p><button class="g" id="sc">Check ✔️</button> <button class="o" id="sk">Skip ➡️</button></p></div>`;
-  const nx=()=>{k++;r()};$("#sk").onclick=nx;$("#sc").onclick=()=>{const i=$("#sw");if(i.value.trim().toUpperCase()==w){p++;boom($("#sc"));setTimeout(nx,500)}else{$(".fb").textContent="❌ Try again or skip";i.classList.add("shake");setTimeout(()=>i.classList.remove("shake"),400)}}};r()}
+  s.innerHTML=`<div class="card pop"><span class="chip">${g.e} ${g.t} · ${k+1}/5</span><h1 style="letter-spacing:6px">${sh}</h1><p>💡 ${W[k][1]}</p><input type="text" id="sw" placeholder="Unscramble the English word! / ਅੰਗਰੇਜ਼ੀ ਸ਼ਬਦ ਸਹੀ ਕਰਕੇ ਲਿਖੋ!" autocomplete="off"><div class="fb"></div><p><button class="g" id="sc">Check ✔️ / ਜਾਂਚੋ ✔️</button> <button class="o" id="sk">Skip ➡️ / ਛੱਡੋ ➡️</button></p></div>`;
+  const nx=()=>{k++;r()};$("#sk").onclick=nx;$("#sc").onclick=()=>{const i=$("#sw");if(i.value.trim().toUpperCase()==w){p++;boom($("#sc"));setTimeout(nx,500)}else{$(".fb").textContent="❌ Try again or skip / ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਛੱਡੋ";i.classList.add("shake");setTimeout(()=>i.classList.remove("shake"),400)}}};r()}
+
 const GM=[
-{k:"g1",t:"Spot the Phishing",e:"🎣",m:3,f:(s,g)=>quiz(s,g.k,G1,1,g.t,g.e)},
-{k:"g2",t:"Safe or Unsafe?",e:"🚦",m:5,f:(s,g)=>quiz(s,g.k,G2,1,g.t,g.e)},
-{k:"g3",t:"Password Detective",e:"🕵️",m:2,f:(s,g)=>quiz(s,g.k,G3,2,g.t,g.e)},
-{k:"g4",t:"Who Wants to Be a Cyber Smart Student?",e:"💰",m:10,f:(s,g)=>quiz(s,g.k,G4,2,g.t,g.e)},
-{k:"g5",t:"URL Detective",e:"🔎",m:5,f:(s,g)=>quiz(s,g.k,G5,1,g.t,g.e)},
-{k:"g6",t:"Password Battle",e:"⚔️",m:5,f:(s,g)=>quiz(s,g.k,G6,1,g.t,g.e)},
-{k:"g7",t:"Phishing Fisher",e:"🐟",m:10,f:fisher},
-{k:"g8",t:"Malware Whack-a-Bug",e:"🔨",m:10,f:whack},
-{k:"g9",t:"Cyber Memory Match",e:"🧠",m:8,f:memory},
-{k:"g10",t:"Password Builder",e:"🏗️",m:6,f:builder},
-{k:"g11",t:"Fake Profile Spotter",e:"👤",m:6,f:(s,g)=>quiz(s,g.k,G11,2,g.t,g.e)},
-{k:"g12",t:"Footprint Sorter",e:"👣",m:8,f:(s,g)=>quiz(s,g.k,G12,1,g.t,g.e)},
-{k:"g13",t:"Order the Steps",e:"🔢",m:5,f:order},
-{k:"g14",t:"Red Flag Hunt",e:"🚩",m:6,f:flags},
-{k:"g15",t:"Cyber Word Scramble",e:"🔤",m:5,f:scr},
-{k:"g16",t:"Myth or Fact?",e:"🤔",m:6,f:(s,g)=>quiz(s,g.k,G16,1,g.t,g.e)}
+{k:"g1",t:"Spot the Phishing / ਫਿਸ਼ਿੰਗ ਪਛਾਣੋ",e:"🎣",m:3,f:(s,g)=>quiz(s,g.k,G1,1,g.t,g.e)},
+{k:"g2",t:"Safe or Unsafe? / ਸੁਰੱਖਿਅਤ ਜਾਂ ਅਸੁਰੱਖਿਅਤ?",e:"🚦",m:5,f:(s,g)=>quiz(s,g.k,G2,1,g.t,g.e)},
+{k:"g3",t:"Password Detective / ਪਾਸਵਰਡ ਜਾਸੂਸ",e:"🕵️",m:2,f:(s,g)=>quiz(s,g.k,G3,2,g.t,g.e)},
+{k:"g4",t:"Cyber Smart Student / ਸਾਈਬਰ ਸਮਾਰਟ ਵਿਦਿਆਰਥੀ",e:"💰",m:10,f:(s,g)=>quiz(s,g.k,G4,2,g.t,g.e)},
+{k:"g5",t:"URL Detective / ਯੂ.ਆਰ.ਐੱਲ ਜਾਸੂਸ",e:"🔎",m:5,f:(s,g)=>quiz(s,g.k,G5,1,g.t,g.e)},
+{k:"g6",t:"Password Battle / ਪਾਸਵਰਡ ਮੁਕਾਬਲਾ",e:"⚔️",m:5,f:(s,g)=>quiz(s,g.k,G6,1,g.t,g.e)},
+{k:"g7",t:"Phishing Fisher / ਫਿਸ਼ਿੰਗ ਸ਼ਿਕਾਰੀ",e:"🐟",m:10,f:fisher},
+{k:"g8",t:"Malware Whack-a-Bug / ਮਾਲਵੇਅਰ ਮਾਰੋ",e:"🔨",m:10,f:whack},
+{k:"g9",t:"Cyber Memory Match / ਸਾਈਬਰ ਮੈਮੋਰੀ ਮੈਚ",e:"🧠",m:8,f:memory},
+{k:"g10",t:"Password Builder / ਪਾਸਵਰਡ ਨਿਰਮਾਤਾ",e:"🏗️",m:6,f:builder},
+{k:"g11",t:"Fake Profile Spotter / ਨਕਲੀ ਪ੍ਰੋਫਾਈਲ ਪਛਾਣੋ",e:"👤",m:6,f:(s,g)=>quiz(s,g.k,G11,2,g.t,g.e)},
+{k:"g12",t:"Footprint Sorter / ਡਿਜੀਟਲ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਛਾਂਟੋ",e:"👣",m:8,f:(s,g)=>quiz(s,g.k,G12,1,g.t,g.e)},
+{k:"g13",t:"Order the Steps / ਕਦਮਾਂ ਨੂੰ ਕ੍ਰਮ ਵਿੱਚ ਲਗਾਓ",e:"🔢",m:5,f:order},
+{k:"g14",t:"Red Flag Hunt / ਖ਼ਤਰੇ ਦੇ ਸੰਕੇਤ ਲੱਭੋ",e:"🚩",m:6,f:flags},
+{k:"g15",t:"Cyber Word Scramble / ਸਾਈਬਰ ਸ਼ਬਦ ਬੁਝਾਰਤ",e:"🔤",m:5,f:scr},
+{k:"g16",t:"Myth or Fact? / ਮਿੱਥ ਜਾਂ ਸੱਚ?",e:"🤔",m:6,f:(s,g)=>quiz(s,g.k,G16,1,g.t,g.e)}
 ].map((g,i)=>({...g,i:i+1}));
-const SL=[{n:"Welcome",r:welcome},...T.map((x,i)=>({n:(i+1)+". "+x.t,r:s=>info(s,x)})),
+
+/* ---------------- ASSESSMENT 1 (20 MARKS: A=5, B=6, C=6 MCQ, D=3) ---------------- */
+const QA=[
+["What is cybersecurity? / ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਕੀ ਹੈ?",["Playing computer games / ਕੰਪਿਊਟਰ ਗੇਮਾਂ ਖੇਡਣਾ","Protecting computers, networks and information / ਕੰਪਿਊਟਰਾਂ, ਨੈੱਟਵਰਕਾਂ ਅਤੇ ਜਾਣਕਾਰੀ ਦੀ ਰੱਖਿਆ ਕਰਨਾ","Creating websites / ਵੈੱਬਸਾਈਟਾਂ ਬਣਾਉਣਾ","Installing applications / ਐਪਲੀਕੇਸ਼ਨਾਂ ਇੰਸਟਾਲ ਕਰਨਾ"],1],
+["What should you do if someone asks for your OTP? / ਜੇ ਕੋਈ ਤੁਹਾਡਾ OTP ਮੰਗੇ ਤਾਂ ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",["Share it / ਸਾਂਝਾ ਕਰ ਦਿਓ","Send a screenshot / ਸਕ੍ਰੀਨਸ਼ਾਟ ਭੇਜੋ","Never share it / ਕਦੇ ਸਾਂਝਾ ਨਾ ਕਰੋ","Post it online / ਆਨਲਾਈਨ ਪੋਸਟ ਕਰੋ"],2],
+["What is phishing? / ਫਿਸ਼ਿੰਗ ਕੀ ਹੈ?",["A computer programming language / ਕੰਪਿਊਟਰ ਪ੍ਰੋਗਰਾਮਿੰਗ ਭਾਸ਼ਾ","A technique used to trick people into revealing information / ਲੋਕਾਂ ਨੂੰ ਧੋਖੇ ਨਾਲ ਜਾਣਕਾਰੀ ਦੱਸਣ ਲਈ ਮਜਬੂਰ ਕਰਨ ਦਾ ਤਰੀਕਾ","A type of computer hardware / ਕੰਪਿਊਟਰ ਹਾਰਡਵੇਅਰ ਦੀ ਇੱਕ ਕਿਸਮ","A social media platform / ਇੱਕ ਸੋਸ਼ਲ ਮੀਡੀਆ ਪਲੇਟਫਾਰਮ"],1],
+["Which is the safest password practice? / ਪਾਸਵਰਡ ਦਾ ਸਭ ਤੋਂ ਸੁਰੱਖਿਅਤ ਤਰੀਕਾ ਕਿਹੜਾ ਹੈ?",["Using your name and birth year / ਆਪਣਾ ਨਾਮ ਅਤੇ ਜਨਮ ਸਾਲ ਵਰਤਣਾ","Using the same password everywhere / ਹਰ ਥਾਂ ਇੱਕੋ ਪਾਸਵਰਡ ਵਰਤਣਾ","Using long, unique passwords / ਲੰਬੇ ਅਤੇ ਵਿਲੱਖਣ ਪਾਸਵਰਡ ਵਰਤਣਾ","Sharing passwords with friends / ਦੋਸਤਾਂ ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝੇ ਕਰਨਾ"],2],
+["What is malware? / ਮਾਲਵੇਅਰ ਕੀ ਹੈ?",["Malicious software / ਨੁਕਸਾਨਦੇਹ ਸਾਫਟਵੇਅਰ","An antivirus / ਇੱਕ ਐਂਟੀਵਾਇਰਸ","A web browser / ਇੱਕ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ","A computer processor / ਇੱਕ ਕੰਪਿਊਟਰ ਪ੍ਰੋਸੈਸਰ"],0]
+];
+
+const QB=[
+{h:`<b>🎁 SMS</b><small>From: +91-98xxx-WIN</small>🎉 YOU WON ₹50,000! Click <u>http://win-prize.xyz</u> now to claim!<br>🎉 ਤੁਸੀਂ ₹50,000 ਜਿੱਤ ਗਏ! ਇਨਾਮ ਲੈਣ ਲਈ ਹੁਣੇ ਕਲਿੱਕ ਕਰੋ!`,w:["You never entered, and it asks you to click a link / ਤੁਸੀਂ ਹਿੱਸਾ ਨਹੀਂ ਲਿਆ, ਅਤੇ ਇਹ ਲਿੰਕ ’ਤੇ ਕਲਿੱਕ ਕਰਨ ਲਈ ਕਹਿੰਦਾ ਹੈ","It has emojis / ਇਸ ਵਿੱਚ ਇਮੋਜੀ ਹਨ","It is a long message / ਇਹ ਲੰਬਾ ਸੁਨੇਹਾ ਹੈ"],wa:0,ac:["Click quickly before it expires / ਖ਼ਤਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਜਲਦੀ ਕਲਿੱਕ ਕਰੋ","Don’t click – delete/report it and tell an adult / ਕਲਿੱਕ ਨਾ ਕਰੋ – ਮਿਟਾਓ/ਰਿਪੋਰਟ ਕਰੋ ਅਤੇ ਕਿਸੇ ਵੱਡੇ ਨੂੰ ਦੱਸੋ","Forward it to all friends / ਸਾਰੇ ਦੋਸਤਾਂ ਨੂੰ ਅੱਗੇ ਭੇਜੋ"],aa:1},
+{h:`<b>✉️ Email</b><small>From: principal@sch00l-admin.xyz</small>Dear student, your account will close today. Reply with your password to keep it.<br>ਪਿਆਰੇ ਵਿਦਿਆਰਥੀ, ਤੁਹਾਡਾ ਖਾਤਾ ਅੱਜ ਬੰਦ ਹੋ ਜਾਵੇਗਾ। ਇਸਨੂੰ ਚਾਲੂ ਰੱਖਣ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਭੇਜੋ।`,w:["It is polite / ਇਹ ਨਿਮਰਤਾ ਨਾਲ ਲਿਖਿਆ ਹੈ","Odd email address and it asks for your password / ਅਜੀਬ ਈਮੇਲ ਪਤਾ ਅਤੇ ਇਹ ਪਾਸਵਰਡ ਮੰਗਦਾ ਹੈ","It mentions school / ਇਸ ਵਿੱਚ ਸਕੂਲ ਦਾ ਜ਼ਿਕਰ ਹੈ"],wa:1,ac:["Reply with the password / ਪਾਸਵਰਡ ਭੇਜ ਕੇ ਜਵਾਬ ਦਿਓ","Don’t reply – tell your teacher and report it / ਜਵਾਬ ਨਾ ਦਿਓ – ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ ਅਤੇ ਰਿਪੋਰਟ ਕਰੋ","Click all links inside / ਅੰਦਰਲੇ ਸਾਰੇ ਲਿੰਕਾਂ ’ਤੇ ਕਲਿੱਕ ਕਰੋ"],aa:1},
+{h:`<b>🪟 Pop-up</b><small>Alert!!!</small>⚠️ Your computer is SLOW! Download <u>SpeedBoost.exe</u> NOW!<br>⚠️ ਤੁਹਾਡਾ ਕੰਪਿਊਟਰ ਹੌਲੀ ਹੈ! SpeedBoost.exe ਹੁਣੇ ਡਾਊਨਲੋਡ ਕਰੋ!`,w:["It has bright colours / ਇਸ ਦੇ ਰੰਗ ਚਮਕਦਾਰ ਹਨ","Scary pop-up pushing an unknown app / ਡਰਾਉਣਾ ਪੌਪ-ਅੱਪ ਜੋ ਅਣਜਾਣ ਐਪ ਲਈ ਜ਼ੋਰ ਪਾਉਂਦਾ ਹੈ","It has a button / ਇਸ ਵਿੱਚ ਇੱਕ ਬਟਨ ਹੈ"],wa:1,ac:["Download it fast / ਜਲਦੀ ਡਾਊਨਲੋਡ ਕਰੋ","Install and see what happens / ਇੰਸਟਾਲ ਕਰਕੇ ਦੇਖੋ ਕੀ ਹੁੰਦਾ ਹੈ","Close it, don’t download, tell an adult / ਇਸਨੂੰ ਬੰਦ ਕਰੋ, ਡਾਊਨਲੋਡ ਨਾ ਕਰੋ, ਕਿਸੇ ਵੱਡੇ ਨੂੰ ਦੱਸੋ"],aa:2}
+];
+
+/* New Section C: 6 Grade-7 MCQs replacing written scenarios */
+const QC_MCQ=[
+["Who are White Hat hackers? / ਵ੍ਹਾਈਟ ਹੈਟ (White Hat) ਹੈਕਰ ਕੌਣ ਹੁੰਦੇ ਹਨ?",["Criminals who steal bank money / ਅਪਰਾਧੀ ਜੋ ਬੈਂਕ ਦੇ ਪੈਸੇ ਚੁਰਾਉਂਦੇ ਹਨ","Ethical hackers who help protect systems and fix weaknesses / ਨੈਤਿਕ ਹੈਕਰ ਜੋ ਸਿਸਟਮਾਂ ਦੀ ਰੱਖਿਆ ਕਰਦੇ ਹਨ ਅਤੇ ਕਮਜ਼ੋਰੀਆਂ ਠੀਕ ਕਰਦੇ ਹਨ","People who send fake prize links / ਨਕਲੀ ਇਨਾਮ ਦੇ ਲਿੰਕ ਭੇਜਣ ਵਾਲੇ ਲੋਕ","Players who cheat in video games / ਵੀਡੀਓ ਗੇਮਾਂ ਵਿੱਚ ਧੋਖਾ ਕਰਨ ਵਾਲੇ ਖਿਡਾਰੀ"],1],
+["What is a Digital Footprint? / ਡਿਜੀਟਲ ਫੁੱਟਪ੍ਰਿੰਟ (Digital Footprint) ਕੀ ਹੈ?",["A shoe mark on a laptop / ਲੈਪਟਾਪ ’ਤੇ ਜੁੱਤੀ ਦਾ ਨਿਸ਼ਾਨ","The trail of information you leave behind when using the internet / ਇੰਟਰਨੈੱਟ ਵਰਤਦੇ ਸਮੇਂ ਤੁਹਾਡੇ ਵੱਲੋਂ ਪਿੱਛੇ ਛੱਡੀ ਜਾਣ ਵਾਲੀ ਜਾਣਕਾਰੀ ਦਾ ਨਿਸ਼ਾਨ","A type of antivirus software / ਐਂਟੀਵਾਇਰਸ ਸਾਫਟਵੇਅਰ ਦੀ ਇੱਕ ਕਿਸਮ","A secret password code / ਇੱਕ ਗੁਪਤ ਪਾਸਵਰਡ ਕੋਡ"],1],
+["Posting “I am home alone until 6 PM” publicly online is an example of… / ਆਨਲਾਈਨ ਜਨਤਕ ਤੌਰ ’ਤੇ “ਮੈਂ ਸ਼ਾਮ 6 ਵਜੇ ਤੱਕ ਘਰ ਇਕੱਲਾ ਹਾਂ” ਪੋਸਟ ਕਰਨਾ ਕਿਸ ਦੀ ਉਦਾਹਰਣ ਹੈ…",["Oversharing personal information / ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਜ਼ਿਆਦਾ ਸਾਂਝੀ ਕਰਨਾ (Oversharing)","Safe social media use / ਸੁਰੱਖਿਅਤ ਸੋਸ਼ਲ ਮੀਡੀਆ ਵਰਤੋਂ","Installing an update / ਅੱਪਡੇਟ ਇੰਸਟਾਲ ਕਰਨਾ","Strong password creation / ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਬਣਾਉਣਾ"],0],
+["How does Multi-Factor Authentication (MFA) protect your account? / ਮਲਟੀ-ਫੈਕਟਰ ਪ੍ਰਮਾਣਿਕਤਾ (MFA) ਤੁਹਾਡੇ ਖਾਤੇ ਦੀ ਰੱਖਿਆ ਕਿਵੇਂ ਕਰਦੀ ਹੈ?",["By making your internet faster / ਤੁਹਾਡੇ ਇੰਟਰਨੈੱਟ ਨੂੰ ਤੇਜ਼ ਕਰਕੇ","By requiring more than one proof of identity (like password + phone code) / ਪਛਾਣ ਦੇ ਇੱਕ ਤੋਂ ਵੱਧ ਸਬੂਤ (ਜਿਵੇਂ ਪਾਸਵਰਡ + ਫ਼ੋਨ ਕੋਡ) ਮੰਗ ਕੇ","By deleting all your messages / ਤੁਹਾਡੇ ਸਾਰੇ ਸੁਨੇਹੇ ਮਿਟਾ ਕੇ","By sharing your password with friends / ਦੋਸਤਾਂ ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝਾ ਕਰਕੇ"],1],
+["Which type of malware locks your files and demands money to unlock them? / ਕਿਹੜੀ ਕਿਸਮ ਦਾ ਮਾਲਵੇਅਰ ਤੁਹਾਡੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਲੌਕ ਕਰ ਦਿੰਦਾ ਹੈ ਅਤੇ ਖੋਲ੍ਹਣ ਲਈ ਪੈਸੇ ਮੰਗਦਾ ਹੈ?",["Ransomware / ਰੈਨਸਮਵੇਅਰ (Ransomware)","Antivirus / ਐਂਟੀਵਾਇਰਸ","Web Browser / ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ","Firewall / ਫਾਇਰਵਾਲ"],0],
+["If someone is cyberbullying you online, what is the right order of action? / ਜੇ ਕੋਈ ਆਨਲਾਈਨ ਤੁਹਾਨੂੰ ਸਾਈਬਰ ਬੁਲਿੰਗ ਕਰ ਰਿਹਾ ਹੈ, ਤਾਂ ਸਹੀ ਕਾਰਵਾਈ ਕੀ ਹੈ?",["Reply angrily and insult them back / ਗੁੱਸੇ ਵਿੱਚ ਜਵਾਬ ਦਿਓ ਅਤੇ ਵਾਪਸ ਬੁਰਾ-ਭਲਾ ਕਹੋ","Save screenshots, block, report, and tell a parent or teacher / ਸਕ੍ਰੀਨਸ਼ਾਟ ਸੁਰੱਖਿਅਤ ਕਰੋ, ਬਲੌਕ ਕਰੋ, ਰਿਪੋਰਟ ਕਰੋ, ਅਤੇ ਮਾਪਿਆਂ ਜਾਂ ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ","Delete your phone completely / ਆਪਣਾ ਫ਼ੋਨ ਪੂਰੀ ਤਰ੍ਹਾਂ ਮਿਟਾ ਦਿਓ","Share your password so they stop / ਆਪਣਾ ਪਾਸਵਰਡ ਸਾਂਝਾ ਕਰੋ ਤਾਂ ਜੋ ਉਹ ਰੁਕ ਜਾਣ"],1]
+];
+
+const QD=[/strong|long|unique|password|ਮਜ਼ਬੂਤ|ਪਾਸਵਰਡ/i,/not share|never share|don.?t share|personal|otp|private|privacy|ਸਾਂਝ|ਨਿੱਜੀ|ਗੋਪਨੀਅ/i,/link|click|phish|suspicious|email|ਲਿੰਕ|ਕਲਿੱਕ|ਸ਼ੱਕੀ|ਈਮੇਲ/i,/mfa|two.?(step|factor)|2fa|ਦੋ-?ਪੜਾ/i,/antivirus|update|official|download|malware|ਐਂਟੀਵਾਇਰਸ|ਅੱਪਡੇਟ|ਡਾਊਨਲੋਡ/i,/report|tell.*(adult|parent|teacher)|trusted|ਰਿਪੋਰਟ|ਮਾਪ|ਅਧਿਆਪਕ|ਵੱਡੇ/i,/stranger|unknown|block|ਅਜਨਬੀ|ਅਣਜਾਣ|ਬਲੌਕ/i,/settings|private account|ਸੈਟਿੰਗ|ਪ੍ਰਾਈਵੇਟ/i];
+
+/* ---------------- ASSESSMENT 2 (20 MCQs ONLY – GRADE 7 LEVEL – BILINGUAL) ---------------- */
+const Q2_MCQS=[
+["1. Why is it risky to reuse the same password on every website? / ਹਰ ਵੈੱਬਸਾਈਟ ’ਤੇ ਇੱਕੋ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਵਰਤਣਾ ਖ਼ਤਰਨਾਕ ਕਿਉਂ ਹੈ?",["It slows down your computer / ਇਹ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਨੂੰ ਹੌਲੀ ਕਰ ਦਿੰਦਾ ਹੈ","If one website is hacked, attackers can open all your other accounts / ਜੇ ਇੱਕ ਵੈੱਬਸਾਈਟ ਹੈਕ ਹੋ ਜਾਵੇ, ਤਾਂ ਹੈਕਰ ਤੁਹਾਡੇ ਬਾਕੀ ਸਾਰੇ ਖਾਤੇ ਖੋਲ੍ਹ ਸਕਦੇ ਹਨ","Websites do not allow letters in passwords / ਵੈੱਬਸਾਈਟਾਂ ਪਾਸਵਰਡ ਵਿੱਚ ਅੱਖਰਾਂ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੰਦੀਆਂ","It deletes your photos / ਇਹ ਤੁਹਾਡੀਆਂ ਫੋਟੋਆਂ ਮਿਟਾ ਦਿੰਦਾ ਹੈ"],1],
+["2. Which of the following is the STRONGEST password? / ਹੇਠ ਲਿਖਿਆਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਮਜ਼ਬੂਤ ਪਾਸਵਰਡ ਕਿਹੜਾ ਹੈ?",["12345678","Aman2013","River!Cloud7#Tiger","password"],2],
+["3. Look at this web address: https://mybank.com.verify-now.xyz — What is the REAL website name? / ਇਸ ਵੈੱਬ ਪਤੇ ਨੂੰ ਦੇਖੋ: https://mybank.com.verify-now.xyz — ਅਸਲੀ ਵੈੱਬਸਾਈਟ ਦਾ ਨਾਮ ਕੀ ਹੈ?",["mybank.com","verify-now.xyz","https://","login.com"],1],
+["4. What does a padlock icon (https://) in the browser bar actually mean? / ਬ੍ਰਾਊਜ਼ਰ ਬਾਰ ਵਿੱਚ ਤਾਲੇ (https://) ਦੇ ਨਿਸ਼ਾਨ ਦਾ ਅਸਲ ਮਤਲਬ ਕੀ ਹੈ?",["The website is 100% honest and safe / ਵੈੱਬਸਾਈਟ 100% ਇਮਾਨਦਾਰ ਅਤੇ ਸੁਰੱਖਿਅਤ ਹੈ","The connection is encrypted, though fake sites can still have it / ਕਨੈਕਸ਼ਨ ਐਨਕ੍ਰਿਪਟਡ ਹੈ, ਪਰ ਨਕਲੀ ਸਾਈਟਾਂ ’ਤੇ ਵੀ ਇਹ ਹੋ ਸਕਦਾ ਹੈ","You won a free prize / ਤੁਸੀਂ ਮੁਫ਼ਤ ਇਨਾਮ ਜਿੱਤਿਆ ਹੈ","The website needs no password / ਵੈੱਬਸਾਈਟ ਨੂੰ ਪਾਸਵਰਡ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ"],1],
+["5. Someone calls pretending to be your bank manager and asks for your OTP to stop a payment. What is this called? / ਕੋਈ ਤੁਹਾਡਾ ਬੈਂਕ ਮੈਨੇਜਰ ਬਣ ਕੇ ਫ਼ੋਨ ਕਰਦਾ ਹੈ ਅਤੇ ਭੁਗਤਾਨ ਰੋਕਣ ਲਈ ਤੁਹਾਡਾ OTP ਮੰਗਦਾ ਹੈ। ਇਸਨੂੰ ਕੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ?",["Software Update / ਸਾਫਟਵੇਅਰ ਅੱਪਡੇਟ","Social Engineering / ਸੋਸ਼ਲ ਇੰਜੀਨੀਅਰਿੰਗ","Cloud Backup / ਕਲਾਊਡ ਬੈਕਅੱਪ","Coding / ਕੋਡਿੰਗ"],1],
+["6. Which of these is a common warning sign of a phishing message? / ਇਹਨਾਂ ਵਿੱਚੋਂ ਫਿਸ਼ਿੰਗ ਸੁਨੇਹੇ ਦੀ ਆਮ ਚੇਤਾਵਨੀ ਦਾ ਸੰਕੇਤ ਕਿਹੜਾ ਹੈ?",["Urgency like “Your account will close in 5 minutes!” / ਜਲਦਬਾਜ਼ੀ ਜਿਵੇਂ “ਤੁਹਾਡਾ ਖਾਤਾ 5 ਮਿੰਟਾਂ ਵਿੱਚ ਬੰਦ ਹੋ ਜਾਵੇਗਾ!”","A message from your school notice board / ਤੁਹਾਡੇ ਸਕੂਲ ਨੋਟਿਸ ਬੋਰਡ ਦਾ ਸੁਨੇਹਾ","A reminder to do homework / ਹੋਮਵਰਕ ਕਰਨ ਦੀ ਯਾਦ-ਦਹਾਨੀ","An offline calendar alert / ਆਫਲਾਈਨ ਕੈਲੰਡਰ ਅਲਰਟ"],0],
+["7. Which type of malware pretends to be a useful app or game, but hides harmful code inside? / ਕਿਹੜਾ ਮਾਲਵੇਅਰ ਇੱਕ ਲਾਭਦਾਇਕ ਐਪ ਜਾਂ ਗੇਮ ਹੋਣ ਦਾ ਦਿਖਾਵਾ ਕਰਦਾ ਹੈ, ਪਰ ਅੰਦਰ ਨੁਕਸਾਨਦੇਹ ਕੋਡ ਲੁਕਾਉਂਦਾ ਹੈ?",["Trojan / ਟ੍ਰੋਜਨ (Trojan)","Firewall / ਫਾਇਰਵਾਲ","Keyboard / ਕੀਬੋਰਡ","Router / ਰਾਊਟਰ"],0],
+["8. How does Spyware harm a user? / ਸਪਾਈਵੇਅਰ (Spyware) ਵਰਤੋਂਕਾਰ ਨੂੰ ਕਿਵੇਂ ਨੁਕਸਾਨ ਪਹੁੰਚਾਉਂਦਾ ਹੈ?",["It cleans the computer screen / ਇਹ ਕੰਪਿਊਟਰ ਸਕ੍ਰੀਨ ਸਾਫ਼ ਕਰਦਾ ਹੈ","It secretly collects private information about the user / ਇਹ ਚੋਰੀ-ਛਿਪੇ ਵਰਤੋਂਕਾਰ ਦੀ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਇਕੱਠੀ ਕਰਦਾ ਹੈ","It makes games run faster / ਇਹ ਗੇਮਾਂ ਨੂੰ ਤੇਜ਼ ਚਲਾਉਂਦਾ ਹੈ","It blocks spam calls / ਇਹ ਸਪੈਮ ਕਾਲਾਂ ਬਲੌਕ ਕਰਦਾ ਹੈ"],1],
+["9. Which action can easily let malware enter your computer or phone? / ਕਿਹੜਾ ਕੰਮ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਜਾਂ ਫ਼ੋਨ ਵਿੱਚ ਆਸਾਨੀ ਨਾਲ ਮਾਲਵੇਅਰ ਦਾਖਲ ਕਰ ਸਕਦਾ ਹੈ?",["Updating your operating system / ਆਪਣੇ ਆਪਰੇਟਿੰਗ ਸਿਸਟਮ ਨੂੰ ਅੱਪਡੇਟ ਕਰਨਾ","Downloading pirated or cracked games from unknown sites / ਅਣਜਾਣ ਸਾਈਟਾਂ ਤੋਂ ਪਾਈਰੇਟਿਡ ਜਾਂ ਕ੍ਰੈਕਡ ਗੇਮਾਂ ਡਾਊਨਲੋਡ ਕਰਨਾ","Using antivirus software / ਐਂਟੀਵਾਇਰਸ ਸਾਫਟਵੇਅਰ ਵਰਤਣਾ","Logging out of your account / ਆਪਣੇ ਖਾਤੇ ਤੋਂ ਲੌਗ-ਆਊਟ ਕਰਨਾ"],1],
+["10. Which habit helps keep your device safe from malware? / ਕਿਹੜੀ ਆਦਤ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਨੂੰ ਮਾਲਵੇਅਰ ਤੋਂ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀ ਹੈ?",["Opening every email attachment / ਹਰ ਈਮੇਲ ਅਟੈਚਮੈਂਟ ਖੋਲ੍ਹਣਾ","Downloading apps only from official, trusted stores / ਸਿਰਫ਼ ਅਧਿਕਾਰਤ ਅਤੇ ਭਰੋਸੇਮੰਦ ਸਟੋਰਾਂ ਤੋਂ ਹੀ ਐਪਸ ਡਾਊਨਲੋਡ ਕਰਨਾ","Turning off all security updates / ਸਾਰੇ ਸੁਰੱਖਿਆ ਅੱਪਡੇਟ ਬੰਦ ਕਰਨਾ","Using unknown USB drives without scanning / ਬਿਨਾਂ ਸਕੈਨ ਕੀਤੇ ਅਣਜਾਣ USB ਡਰਾਈਵ ਵਰਤਣਾ"],1],
+["11. How can you spot a fake social media account? / ਤੁਸੀਂ ਨਕਲੀ ਸੋਸ਼ਲ ਮੀਡੀਆ ਖਾਤੇ ਦੀ ਪਛਾਣ ਕਿਵੇਂ ਕਰ ਸਕਦੇ ਹੋ?",["It was created 2 days ago, has 0 mutual friends, and asks for money / ਇਹ 2 ਦਿਨ ਪਹਿਲਾਂ ਬਣਿਆ ਹੈ, 0 ਸਾਂਝੇ ਦੋਸਤ ਹਨ, ਅਤੇ ਪੈਸੇ ਮੰਗਦਾ ਹੈ","It has 2 years of normal posts and many classmates / ਇਸ ਵਿੱਚ 2 ਸਾਲਾਂ ਦੀਆਂ ਆਮ ਪੋਸਟਾਂ ਅਤੇ ਕਈ ਸਹਿਪਾਠੀ ਹਨ","It is your school’s official verified page / ਇਹ ਤੁਹਾਡੇ ਸਕੂਲ ਦਾ ਅਧਿਕਾਰਤ ਪ੍ਰਮਾਣਿਤ ਪੇਜ ਹੈ","It never asks for personal details / ਇਹ ਕਦੇ ਵੀ ਨਿੱਜੀ ਵੇਰਵੇ ਨਹੀਂ ਮੰਗਦਾ"],0],
+["12. What is the “Golden Rule” of Online Privacy? / ਆਨਲਾਈਨ ਗੋਪਨੀਯਤਾ (Online Privacy) ਦਾ “ਸੁਨਹਿਰੀ ਨਿਯਮ” ਕੀ ਹੈ?",["Share your home address with all followers / ਸਾਰੇ ਫਾਲੋਅਰਜ਼ ਨਾਲ ਆਪਣੇ ਘਰ ਦਾ ਪਤਾ ਸਾਂਝਾ ਕਰੋ","If you wouldn’t share it with a stranger on the street, think before sharing it online / ਜੇ ਤੁਸੀਂ ਸੜਕ ’ਤੇ ਕਿਸੇ ਅਜਨਬੀ ਨਾਲ ਕੋਈ ਗੱਲ ਸਾਂਝੀ ਨਹੀਂ ਕਰੋਗੇ, ਤਾਂ ਆਨਲਾਈਨ ਸਾਂਝੀ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ","Keep all accounts public / ਸਾਰੇ ਖਾਤੇ ਜਨਤਕ (public) ਰੱਖੋ","Post your live location everywhere / ਹਰ ਥਾਂ ਆਪਣੀ ਲਾਈਵ ਲੋਕੇਸ਼ਨ ਪੋਸਟ ਕਰੋ"],1],
+["13. What does the “T.H.I.N.K.” rule remind us to check before posting online? / ਆਨਲਾਈਨ ਪੋਸਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ “T.H.I.N.K.” ਨਿਯਮ ਸਾਨੂੰ ਕੀ ਜਾਂਚਣ ਦੀ ਯਾਦ ਦਿਵਾਉਂਦਾ ਹੈ?",["Is it True, Helpful, Inspiring, Necessary, and Kind? / ਕੀ ਇਹ ਸੱਚਾ, ਮਦਦਗਾਰ, ਪ੍ਰੇਰਨਾਦਾਇਕ, ਜ਼ਰੂਰੀ ਅਤੇ ਦਿਆਲੂ ਹੈ?","Is it Trendy, Heavy, Instant, New, and Known? / ਕੀ ਇਹ ਟ੍ਰੈਂਡੀ, ਭਾਰੀ, ਤੁਰੰਤ, ਨਵਾਂ ਅਤੇ ਜਾਣਿਆ-ਪਛਾਣਿਆ ਹੈ?","Will it get 1,000 likes in 1 minute? / ਕੀ ਇਸਨੂੰ 1 ਮਿੰਟ ਵਿੱਚ 1,000 ਲਾਈਕ ਮਿਲਣਗੇ?","Does it include my phone number? / ਕੀ ਇਸ ਵਿੱਚ ਮੇਰਾ ਫ਼ੋਨ ਨੰਬਰ ਸ਼ਾਮਲ ਹੈ?"],0],
+["14. What is the first thing you should do when you see a suspicious link or message? / ਜਦੋਂ ਤੁਸੀਂ ਕੋਈ ਸ਼ੱਕੀ ਲਿੰਕ ਜਾਂ ਸੁਨੇਹਾ ਦੇਖਦੇ ਹੋ ਤਾਂ ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",["Click it quickly to check / ਜਾਂਚ ਕਰਨ ਲਈ ਜਲਦੀ ਕਲਿੱਕ ਕਰੋ","Stop, think, and do not click / ਰੁਕੋ, ਸੋਚੋ, ਅਤੇ ਕਲਿੱਕ ਨਾ ਕਰੋ","Send it to your class group / ਇਸਨੂੰ ਆਪਣੀ ਕਲਾਸ ਗਰੁੱਪ ਵਿੱਚ ਭੇਜੋ","Type your password to test it / ਇਸਦੀ ਜਾਂਚ ਕਰਨ ਲਈ ਆਪਣਾ ਪਾਸਵਰਡ ਲਿਖੋ"],1],
+["15. Which of these is one of the 5 Golden Rules of Cyber Safety? / ਇਹਨਾਂ ਵਿੱਚੋਂ ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਦੇ 5 ਸੁਨਹਿਰੀ ਨਿਯਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਕਿਹੜਾ ਹੈ?",["Share OTPs with close friends / ਨਜ਼ਦੀਕੀ ਦੋਸਤਾਂ ਨਾਲ OTP ਸਾਂਝੇ ਕਰੋ","Report cyberbullying and suspicious activity to a trusted adult / ਸਾਈਬਰ ਬੁਲਿੰਗ ਅਤੇ ਸ਼ੱਕੀ ਗਤੀਵਿਧੀ ਦੀ ਰਿਪੋਰਟ ਕਿਸੇ ਭਰੋਸੇਮੰਦ ਵੱਡੇ ਨੂੰ ਕਰੋ","Download free cracked software / ਮੁਫ਼ਤ ਕ੍ਰੈਕਡ ਸਾਫਟਵੇਅਰ ਡਾਊਨਲੋਡ ਕਰੋ","Use your birthday as your password / ਆਪਣੇ ਜਨਮਦਿਨ ਨੂੰ ਪਾਸਵਰਡ ਵਜੋਂ ਵਰਤੋ"],1],
+["16. You receive an OTP on your phone, then someone calls claiming to be from the bank and asks you to read it out to them. What should you do? / ਤੁਹਾਡੇ ਫ਼ੋਨ ’ਤੇ OTP ਆਉਂਦਾ ਹੈ, ਫਿਰ ਕੋਈ ਬੈਂਕ ਵਾਲਾ ਹੋ ਕੇ ਫ਼ੋਨ ਕਰਦਾ ਹੈ ਅਤੇ ਉਹ ਆਵਾਜ਼ ਵਿੱਚ ਪੜ੍ਹ ਕੇ ਬੋਲਣ ਲਈ ਕਹਿੰਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?",["Read it out quickly so the money is safe / ਪੈਸੇ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਜਲਦੀ ਪੜ੍ਹ ਕੇ ਬੋਲ ਦਿਓ","Never share the OTP – end the call and tell a parent or teacher / OTP ਕਦੇ ਸਾਂਝਾ ਨਾ ਕਰੋ – ਕਾਲ ਖ਼ਤਮ ਕਰੋ ਅਤੇ ਮਾਪਿਆਂ ਜਾਂ ਅਧਿਆਪਕ ਨੂੰ ਦੱਸੋ","Send a screenshot of the OTP to that number / ਉਸ ਨੰਬਰ ’ਤੇ OTP ਦਾ ਸਕ੍ਰੀਨਸ਼ਾਟ ਭੇਜ ਦਿਓ","Post the OTP so everyone can warn you / OTP ਸਾਰਾਂ ਨੂੰ ਦੱਸ ਦਿਓ ਤਾਂ ਜੋ ਚੇਤੰਨ ਰਹਿਣ"],1],
+["17. Which of these is personal information that should stay private? / ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਹੜੀ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਗੁਪਤ ਰੱਖਣੀ ਚਾਹੀਦੀ ਹੈ?",["Your favourite colour / ਤੁਹਾਡਾ ਮਨਪਸੰਦ ਰੰਗ","Your home address and phone number / ਤੁਹਾਡੇ ਘਰ ਦਾ ਪਤਾ ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ","The name of your favourite cartoon / ਤੁਹਾਡੇ ਮਨਪਸੰਦ ਕਾਰਟੂਨ ਦਾ ਨਾਮ","The weather today / ਅੱਜ ਦਾ ਮੌਸਮ"],1],
+["18. You delete an embarrassing photo you posted. Why might it still be on the internet? / ਤੁਸੀਂ ਨੇ ਪੋਸਟ ਕੀਤੀ ਸ਼ਰਮਿੰਦਾ ਕਰਨ ਵਾਲੀ ਫੋਟੋ ਮਿਟਾ ਦਿੱਤੀ। ਇਹ ਇੰਟਰਨੈੱਟ ’ਤੇ ਤਾਂ ਵੀ ਕਿਉਂ ਰਹਿ ਸਕਦੀ ਹੈ?",["Deletion only removes it from your own screen / ਮਿਟਾਉਣ ਨਾਲ ਇਹ ਸਿਰਫ਼ ਤੁਹਾਡੀ ਆਪਣੀ ਸਕ੍ਰੀਨ ਤੋਂ ਹਟਦੀ ਹੈ","Someone may have already screenshotted or copied it / ਕਿਸੇ ਨੇ ਪਹਿਲਾਂ ਹੀ ਇਸਦਾ ਸਕ੍ਰੀਨਸ਼ਾਟ ਜਾਂ ਕਾਪੀ ਬਣਾ ਲਈ ਹੋਵੇਗੀ","Photos never really get deleted from phones / ਫ਼ੋਨਾਂ ਵਿੱਚੋਂ ਫੋਟੋਆਂ ਕਦੇ ਸੱਚਮੁੱਚ ਮਿਟਦੀਆਂ ਹੀ ਨਹੀਂ","The school server keeps every photo forever / ਸਕੂਲ ਦਾ ਸਰਵਰ ਹਰ ਫੋਟੋ ਹਮੇਸ਼ਾ ਲਈ ਰੱਖਦਾ ਹੈ"],1],
+["19. What makes a password strong? / ਪਾਸਵਰਡ ਮਜ਼ਬੂਤ ਕਿਸ ਗੱਲ ਨਾਲ ਬਣਦਾ ਹੈ?",["Using your name and birthday / ਆਪਣਾ ਨਾਮ ਅਤੇ ਜਨਮਦਿਨ ਵਰਤਣਾ","Being short so it is easy to remember / ਛੋਟਾ ਹੋਣ ਤਾਂ ਜੋ ਯਾਦ ਰੱਖਣਾ ਆਸਾਨ ਹੋਵੇ","Being long and mixing capitals, small letters, numbers and symbols / ਲੰਬਾ ਹੋਣ ਅਤੇ ਵੱਡੇ-ਛੋਟੇ ਅੱਖਰ, ਅੰਕ ਤੇ ਚਿੰਨ੍ਹ ਮਿਲਾਉਣਾ","Using the same password on every app / ਹਰ ਐਪ ਲਈ ਇੱਕੋ ਪਾਸਵਰਡ ਵਰਤਣਾ"],2],
+["20. You find an unknown USB drive in the school playground. What is the safe thing to do? / ਤੁਸੀਂ ਸਕੂਲ ਦੇ ਮੈਦਾਨ ਵਿੱਚ ਕੋਈ ਅਣਜਾਣ USB ਡਰਾਈਵ ਲੱਭਦੇ ਹੋ। ਸੁਰੱਖਿਅਤ ਕੰਮ ਕਿਹੜਾ ਹੈ?",["Plug it into the computer lab machine to see what is inside / ਕੰਪਿਊਟਰ ਲੈਬ ਦੀ ਮਸ਼ੀਨ ਵਿੱਚ ਲਗਾ ਕੇ ਦੇਖੋ ਕਿ ਅੰਦਰ ਕੀ ਹੈ","Do not plug it in anywhere – hand it to a teacher / ਕਿਸੇ ਵੀ ਥਾਂ ਨਾ ਲਗਾਓ – ਅਧਿਆਪਕ ਨੂੰ ਦੇ ਦਿਓ","Copy the games from it to your own pen drive / ਉਸ ਤੋਂ ਗੇਮਾਂ ਆਪਣੀ ਪੇਨ ਡਰਾਈਵ ਵਿੱਚ ਕਾਪੀ ਕਰ ਲਓ","Format it and keep it for yourself / ਇਸਨੂੰ ਫਾਰਮੈਟ ਕਰਕੇ ਆਪਣੇ ਪਾਸ ਰੱਖ ਲਓ"],1]
+];
+
+const SL=[
+{n:"Welcome",r:welcome},
+...T.map((x,i)=>({n:(i+1)+". "+x.t,r:s=>info(s,x)})),
 ...GM.map(g=>({n:"🎮 Game "+g.i+": "+g.t,r:s=>st.sc[g.k]!=null?done(s,g.t,g.e,st.sc[g.k],g.m):g.f(s,g)})),
-{n:"📝 Assessment (20 marks)",r:assess}];
+{n:"📝 Assessment 1 (20 marks)",r:assess},
+{n:"📝 Assessment 2 – MCQs (20 marks)",r:assess2}
+];
 
 function boom(el){const r=el.getBoundingClientRect();for(let i=0;i<12;i++){const b=document.createElement("span");b.className="bit";b.textContent=["⭐","🎉","✨","💖"][i%4];b.style.left=r.left+r.width/2+"px";b.style.top=r.top+"px";b.style.setProperty("--x",(Math.random()*300-150)+"px");b.style.setProperty("--y",(Math.random()*-220-20)+"px");document.body.appendChild(b);setTimeout(()=>b.remove(),1000)}}
 function welcome(s){s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">🐱‍💻</div><h1>Day 1: Cyber Safety &amp; Digital Awareness</h1><p>Hi${st.name&&role=="student"?" "+"<span id=nm></span>":""}! I’m <b>Cyber Cat</b>. Let’s become Cyber Heroes! 🦸</p><span class="chip">📖 Learn 25 min</span> <span class="chip">🎮 Games 10 min</span> <span class="chip">📝 Quiz 10 min</span></div>`;const n=$("#nm");if(n)n.textContent=st.name}
 function info(s,x){const it=x.v.map((b,i)=>{const m=/^([rgy])\|/.exec(b),c=m?m[1]:"",t=m?b.slice(2):b;return `<div class="it ${c}" style="animation-delay:${.2+.25*i}s">${t}</div>`}).join("");
  const nn=NN[x.t],nh=nn?`<b>🗣️ Say:</b> ${nn[0]}<br><br><b>❓ Ask:</b> ${nn[1]}<br><br><b>🧠 Advanced facts (for you):</b> ${nn[2]}<br><br><b>🎯 Quick activity:</b> ${nn[3]}`:x.n;
  s.innerHTML=`<div class="card pop"><span class="chip">⏱️ ${x.c}</span><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span class="big">${x.e}</span><h1>${x.t}</h1></div><div class="def">${x.d}</div>${x.m&&!XX[x.t]?`<div class="scr pop" style="animation-delay:.3s">${x.m}</div>`:""}${XX[x.t]||""}${FV.has(x.t)?"":`<div class="grid">${it}</div>`}</div>`+(role=="teacher"&&nh?`<div class="card notes"><b>🎤 Teacher notes (students can’t see this)</b><br><br>${nh}</div>`:"")}
-function done(s,head,emo,p,max){s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${emo}</div><h2>${head}</h2><h1>${p} / ${max} points</h1><p>${p==max?"PERFECT! Hero level! 🦸":"Great try! Wait for the next activity ⏳"}</p></div>`;if(p>0)boom(s.querySelector(".big"))}
+function done(s,head,emo,p,max){s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${emo}</div><h2>${head}</h2><h1>${p} / ${max} points / ਅੰਕ</h1><p>${p==max?"PERFECT! Hero level! 🦸 / ਸ਼ਾਨਦਾਰ! ਹੀਰੋ ਪੱਧਰ! 🦸":"Great try! Wait for the next activity ⏳ / ਬਹੁਤ ਵਧੀਆ ਕੋਸ਼ਿਸ਼! ਅਗਲੀ ਗਤੀਵਿਧੀ ਦੀ ਉਡੀਕ ਕਰੋ ⏳"}</p></div>`;if(p>0)boom(s.querySelector(".big"))}
 function quiz(s,key,items,pts,head,emo){
  if(st.sc[key]!=null)return done(s,head,emo,st.sc[key],items.length*pts);
  let k=0,p=0;const r=()=>{
@@ -325,40 +477,59 @@ function quiz(s,key,items,pts,head,emo){
   const it=items[k];s.innerHTML=`<div class="card pop"><span class="chip">${emo} ${head} · ${k+1}/${items.length}</span><h2>${it.q}</h2><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div class="fb"></div></div>`;
   const bs=[...s.querySelectorAll(".opt")];
   bs.forEach(b=>b.onclick=()=>{const ok=+b.dataset.j==it.a;bs.forEach(x=>x.disabled=true);bs[it.a].classList.add("good");if(ok){p+=pts;boom(b)}else b.classList.add("bad","shake");
-   s.querySelector(".fb").innerHTML=(ok?"🎉 Correct! ":"😅 Oops! ")+it.e+` <button class="g" id="nx">${k+1<items.length?"Next ➡️":"Finish 🏁"}</button>`;$("#nx").onclick=()=>{k++;r()}});};
+   s.querySelector(".fb").innerHTML=(ok?"🎉 Correct! / ਸਹੀ! ":"😅 Oops! / ਓਹੋ! ")+it.e+` <button class="g" id="nx">${k+1<items.length?"Next ➡️ / ਅੱਗੇ ➡️":"Finish 🏁 / ਸਮਾਪਤ 🏁"}</button>`;$("#nx").onclick=()=>{k++;r()}});};
  r()}
+
 function assess(s){
  if(st.sc.A!=null)return result(s);
  const L="ABCD";
  s.innerHTML=`<div class="card pop"><span class="chip">📝 Individual • 20 marks / ਨਿੱਜੀ • 20 ਅੰਕ</span><h1>Cyber Safety Assessment – Level 1<br>ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਮੁਲਾਂਕਣ – ਪੱਧਰ 1</h1><p>Work on your own. No peeking! 🙈 / ਆਪਣੇ ਆਪ ਕੰਮ ਕਰੋ। ਝਾਤ ਨਹੀਂ ਮਾਰਨੀ!</p>
  <div class="sec">Section A – Knowledge MCQs (5) / ਭਾਗ ਏ – ਗਿਆਨ ਆਧਾਰਿਤ ਬਹੁ-ਵਿਕਲਪੀ ਪ੍ਰਸ਼ਨ (5)</div>${QA.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>${q[1].map((o,j)=>`<label class="opt" style="margin:6px 0"><input type="radio" name="a${i}" value="${j}"> ${L[j]}. ${o}</label>`).join("")}`).join("")}
  <div class="sec">Section B – Spot the Threat (6) / ਭਾਗ ਬੀ – ਖ਼ਤਰੇ ਦੀ ਪਛਾਣ ਕਰੋ (6)</div>${QB.map((q,i)=>`<div class="scr">${q.h}</div><select name="b${i}v"><option value="-1">Safe or suspicious? / ਸੁਰੱਖਿਅਤ ਜਾਂ ਸ਼ੱਕੀ?</option><option value="0">Safe / ਸੁਰੱਖਿਅਤ</option><option value="1">Suspicious / ਸ਼ੱਕੀ</option></select><select name="b${i}w" style="margin:6px 0"><option value="-1">What is the warning sign? / ਚੇਤਾਵਨੀ ਦਾ ਸੰਕੇਤ ਕੀ ਹੈ?</option>${q.w.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select><select name="b${i}a" style="margin-bottom:16px"><option value="-1">What should the user do? / ਵਰਤੋਂਕਾਰ ਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?</option>${q.ac.map((o,j)=>`<option value="${j}">${o}</option>`).join("")}</select>`).join("")}
- <div class="sec">Section C – Real-world Scenarios (6) / ਭਾਗ ਸੀ – ਅਸਲ ਜ਼ਿੰਦਗੀ ਦੀਆਂ ਸਥਿਤੀਆਂ (6)</div>${QC.map((q,i)=>`<p><b>${q.q}</b></p><textarea name="c${i}" rows="3" placeholder="English or ਪੰਜਾਬੀ / ਅੰਗਰੇਜ਼ੀ ਜਾਂ ਪੰਜਾਬੀ"></textarea>`).join("")}
+ <div class="sec">Section C – Cybersecurity MCQs (6) / ਭਾਗ ਸੀ – ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਬਹੁ-ਵਿਕਲਪੀ ਪ੍ਰਸ਼ਨ (6)</div>${QC_MCQ.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>${q[1].map((o,j)=>`<label class="opt" style="margin:6px 0"><input type="radio" name="c${i}" value="${j}"> ${L[j]}. ${o}</label>`).join("")}`).join("")}
  <div class="sec">Section D – Short Answer (3) / ਭਾਗ ਡੀ – ਛੋਟਾ ਉੱਤਰ (3)</div><p><b>Explain three things you would do to protect yourself while using the internet. / ਇੰਟਰਨੈੱਟ ਵਰਤਦੇ ਸਮੇਂ ਆਪਣੀ ਸੁਰੱਖਿਆ ਲਈ ਤੁਸੀਂ ਜੋ ਤਿੰਨ ਕੰਮ ਕਰੋਗੇ, ਉਹ ਸਮਝਾਓ।</b></p><textarea name="d" rows="4" placeholder="English or ਪੰਜਾਬੀ / ਅੰਗਰੇਜ਼ੀ ਜਾਂ ਪੰਜਾਬੀ"></textarea>
- <p style="text-align:center"><button class="p" id="sub">🚀 Submit my answers / ਮੇਰੇ ਉੱਤਰ ਜਮ੍ਹਾਂ ਕਰੋ</button></p></div>`;
+ <p style="text-align:center"><button class="p" id="sub">🚀 Submit Assessment 1 / ਮੁਲਾਂਕਣ 1 ਜਮ੍ਹਾਂ ਕਰੋ</button></p></div>`;
  $("#sub").onclick=()=>{
   const v=n=>document.querySelector(`[name=${n}]`).value;
   let a=0,b=0,c=0,d=0;
   QA.forEach((q,i)=>{const x=document.querySelector(`input[name=a${i}]:checked`);if(x&&+x.value==q[2])a++});
   QB.forEach((q,i)=>{if(+v(`b${i}v`)==1&&+v(`b${i}w`)==q.wa)b++;if(+v(`b${i}a`)==q.aa)b++});
-  const tx=[v("c0"),v("c1"),v("d")];
-  QC.forEach((q,i)=>c+=Math.min(3,q.g.filter(r=>r.test(tx[i])).length));
-  d=Math.min(3,QD.filter(r=>r.test(tx[2])).length);
-  st.sc.A=a+b+c+d;st.sc.AB=[a,b,c,d];st.tx=tx.map(t=>t.slice(0,300));save();
+  QC_MCQ.forEach((q,i)=>{const x=document.querySelector(`input[name=c${i}]:checked`);if(x&&+x.value==q[2])c++});
+  const dtx=v("d");
+  d=Math.min(3,QD.filter(r=>r.test(dtx)).length);
+  st.sc.A=a+b+c+d;st.sc.AB=[a,b,c,d];st.tx=[dtx.slice(0,300)];save();
   scrollTo(0,0);assess(s);if(dl)dl.save({filename:fn(),data:report(st.name,st.sc,st.tx)}).catch(()=>{})}}
+
+function assess2(s){
+ if(st.sc.A2!=null)return result2(s);
+ const L="ABCD";
+ s.innerHTML=`<div class="card pop"><span class="chip">📝 Grade 7 • 20 marks / ਸੱਤਵੀਂ ਜਮਾਤ • 20 ਅੰਕ</span><h1>Cyber Safety Assessment 2 – MCQ Challenge<br>ਸਾਈਬਰ ਸੁਰੱਖਿਆ ਮੁਲਾਂਕਣ 2 – ਬਹੁ-ਵਿਕਲਪੀ ਪ੍ਰਸ਼ਨ</h1><p>Choose the best answer for each question. / ਹਰੇਕ ਪ੍ਰਸ਼ਨ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਉੱਤਰ ਚੁਣੋ।</p>
+ <div class="sec">Multiple Choice Questions (20 Marks) / ਬਹੁ-ਵਿਕਲਪੀ ਪ੍ਰਸ਼ਨ (20 ਅੰਕ)</div>
+ ${Q2_MCQS.map((q,i)=>`<p><b>${q[0]}</b></p>${q[1].map((o,j)=>`<label class="opt" style="margin:6px 0"><input type="radio" name="q2_${i}" value="${j}"> ${L[j]}. ${o}</label>`).join("")}`).join("")}
+ <p style="text-align:center"><button class="p" id="sub2">🚀 Submit Assessment 2 / ਮੁਲਾਂਕਣ 2 ਜਮ੍ਹਾਂ ਕਰੋ</button></p></div>`;
+ $("#sub2").onclick=()=>{
+  let score=0;
+  Q2_MCQS.forEach((q,i)=>{const x=document.querySelector(`input[name=q2_${i}]:checked`);if(x&&+x.value==q[2])score++});
+  st.sc.A2=score;save();
+  scrollTo(0,0);assess2(s);if(dl)dl.save({filename:fn(),data:report(st.name,st.sc,st.tx)}).catch(()=>{})}}
+
+const lv2=t=>t>=17?["Excellent / ਸ਼ਾਨਦਾਰ","Strong understanding / ਮਜ਼ਬੂਤ ਸਮਝ","🏆"]:t>=13?["Good / ਵਧੀਆ","Understands most concepts / ਜ਼ਿਆਦਾਤਰ ਗੱਲਾਂ ਦੀ ਸਮਝ ਹੈ","🌟"]:t>=10?["Average / ਔਸਤ","Needs some improvement / ਥੋੜ੍ਹੇ ਸੁਧਾਰ ਦੀ ਲੋੜ ਹੈ","👍"]:["Needs attention / ਧਿਆਨ ਦੀ ਲੋੜ ਹੈ","Requires additional practice / ਹੋਰ ਅਭਿਆਸ ਦੀ ਲੋੜ ਹੈ","📚"];
+
+function result2(s){const A2=st.sc.A2,l=lv2(A2);s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${l[2]}</div><h1>${A2} / 20</h1><h2>${l[0]}</h2><p>${l[1]}</p><button class="g" id="dlb2">📥 Download my result (.txt) / ਨਤੀਜਾ ਡਾਊਨਲੋਡ ਕਰੋ</button><div id="pv2"></div></div>`;boom(s.querySelector(".big"));
+ $("#dlb2").onclick=()=>{const t=report(st.name,st.sc,st.tx);$("#pv2").innerHTML="<pre></pre>";$("#pv2").firstChild.textContent=t;dlSave(fn(),t)}}
+
 const fn=()=>(st.name||"student").replace(/[^\w-]+/g,"_")+"_cyber_result.txt";
-/* Saving is never left to one place: localStorage (see V above), this browser download, and —
-   when live — the server, which writes every result to data/results.json. */
 function dlSave(name,text){if(dl){dl.save({filename:name,data:text}).catch(()=>showText(null,text));return}
  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.rel="noopener";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
- catch(e){showText(null,text)}}   /* some school browsers/webviews block downloads - show it to copy instead */
+ catch(e){showText(null,text)}}
 function showText(el,text){const box=el||$("#stage");box.innerHTML=`<div class="card"><h2>Copy this</h2><pre></pre></div>`;box.querySelector("pre").textContent=text}
-function report(name,sc,tx){const A=sc.A,l=lv(A||0);const g=k=>sc[k]==null?"not played":sc[k];const ab=sc.AB||[];
- return `CYBER SAFETY – DAY 1 RESULT\nStudent: ${name}\nDate: ${new Date().toLocaleString()}\n\nGAMES\n${GM.map(x=>x.t+": "+g(x.k)+"/"+x.m).join("\n")}\n\nASSESSMENT (auto-scored)\nA MCQs: ${ab[0]??"-"}/5\nB Visual: ${ab[1]??"-"}/6\nC Scenarios: ${ab[2]??"-"}/6\nD Short answer: ${ab[3]??"-"}/3\nTOTAL: ${A??"not submitted"}/20  ${A==null?"":"("+l[0]+" – "+l[1]+")"}\n\nWRITTEN ANSWERS\nScenario 1: ${(tx||[])[0]||"-"}\nScenario 2: ${(tx||[])[1]||"-"}\nShort answer: ${(tx||[])[2]||"-"}\n`}
-function result(s){const A=st.sc.A,l=lv(A),ab=st.sc.AB;s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${l[2]}</div><h1>${A} / 20</h1><h2>${l[0]}</h2><p>${l[1]}</p><p>A: ${ab[0]}/5 · B: ${ab[1]}/6 · C: ${ab[2]}/6 · D: ${ab[3]}/3</p><button class="g" id="dlb">📥 Download my result (.txt)</button><div id="pv"></div></div>`;boom(s.querySelector(".big"));
+function report(name,sc,tx){const A=sc.A,A2=sc.A2,l=lv(A||0),l2=lv2(A2||0);const g=k=>sc[k]==null?"not played":sc[k];const ab=sc.AB||[];
+ return `CYBER SAFETY – DAY 1 RESULT\nStudent: ${name}\nDate: ${new Date().toLocaleString()}\n\nGAMES\n${GM.map(x=>x.t+": "+g(x.k)+"/"+x.m).join("\n")}\n\nASSESSMENT 1 (auto-scored)\nA MCQs: ${ab[0]??"-"}/5\nB Visual: ${ab[1]??"-"}/6\nC MCQs: ${ab[2]??"-"}/6\nD Short answer: ${ab[3]??"-"}/3\nTOTAL 1: ${A??"not submitted"}/20  ${A==null?"":"("+l[0]+" – "+l[1]+")"}\n\nASSESSMENT 2 (Grade 7 – 20 basic MCQs)\nTOTAL 2: ${A2??"not submitted"}/20  ${A2==null?"":"("+l2[0]+")"}\n\nWRITTEN ANSWER (Section D)\nShort answer: ${(tx||[])[0]||"-"}\n`}
+function result(s){const A=st.sc.A,l=lv(A),ab=st.sc.AB;s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${l[2]}</div><h1>${A} / 20</h1><h2>${l[0]}</h2><p>${l[1]}</p><p>A: ${ab[0]}/5 · B: ${ab[1]}/6 · C: ${ab[2]}/6 · D: ${ab[3]}/3</p><button class="g" id="dlb">📥 Download my result (.txt) / ਨਤੀਜਾ ਡਾਊਨਲੋਡ ਕਰੋ</button><div id="pv"></div></div>`;boom(s.querySelector(".big"));
  $("#dlb").onclick=()=>{const t=report(st.name,st.sc,st.tx);$("#pv").innerHTML="<pre></pre>";$("#pv").firstChild.textContent=t;dlSave(fn(),t)}}
-function gate(){const held=rd("chn")||"";$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">🐱‍💻</div><h1>Hi! What’s your name?</h1><input type="text" id="ni" maxlength="30" placeholder="Type your name" style="max-width:360px;text-align:center" value="${esc(held)}"><p style="margin-top:12px"><button class="g" id="go">Let’s go! 🚀</button> <button class="o" id="mine">📚 My saved results</button></p>${held?`<p style="font-size:15px">Already finished? Type the same name and your result comes back.</p>`:""}</div>`;
+
+function gate(){const held=rd("chn")||"";$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">🐱‍💻</div><h1>Hi! What’s your name? / ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?</h1><input type="text" id="ni" maxlength="30" placeholder="Type your name / ਆਪਣਾ ਨਾਮ ਲਿਖੋ" style="max-width:360px;text-align:center" value="${esc(held)}"><p style="margin-top:12px"><button class="g" id="go">Let’s go! 🚀 / ਚੱਲੀਏ! 🚀</button> <button class="o" id="mine">📚 My saved results / ਮੇਰੇ ਨਤੀਜੇ</button></p>${held?`<p style="font-size:15px">Already finished? Type the same name and your result comes back.</p>`:""}</div>`;
  const g=()=>{const n=$("#ni").value.trim();if(!n)return;st.name=n;wr("chn",n);const back=vget(n,ep);if(back){st.sc=back.sc||{};st.tx=back.tx||[];wr("chs",st)}save();render()};
  $("#go").onclick=g;$("#mine").onclick=mineSheet;$("#ni").onkeydown=e=>{if(e.key=="Enter")g()}}
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -376,11 +547,11 @@ function bar(){const b=$("#bar");if(askPin&&!live){b.innerHTML="";return}
   b.innerHTML=`<div id="roster"></div><button id="pv0">⬅️</button><select id="jm">${sel}</select><button id="nx0">➡️</button><button class="g" id="lk">🔗 Student link</button>${live?`<button id="nc">🆕 New link</button>`:""}<button class="g" id="dla">📥 All results</button><button class="r" id="rs">🔄 Reset</button>`;
   $("#pv0").onclick=()=>go(idx-1);$("#nx0").onclick=()=>go(idx+1);$("#jm").onchange=e=>go(+e.target.value);
   $("#lk").onclick=copyLink;if($("#nc"))$("#nc").onclick=newCode;$("#dla").onclick=dlAll;$("#rs").onclick=resetAsk;roster()}
- else if(!synced){b.innerHTML=`<button id="pv0">⬅️ Back</button><button id="nx0">Next ➡️</button><button class="o" id="mine2">📚 My saved results</button>`;
+ else if(!synced){b.innerHTML=`<button id="pv0">⬅️ Back / ਪਿੱਛੇ</button><button id="nx0">Next ➡️ / ਅੱਗੇ ➡️</button><button class="o" id="mine2">📚 My saved results / ਮੇਰੇ ਨਤੀਜੇ</button>`;
   $("#pv0").onclick=()=>{idx=Math.max(0,idx-1);render()};$("#nx0").onclick=()=>{idx=Math.min(SL.length-1,idx+1);render()};$("#mine2").onclick=mineSheet}
  else b.innerHTML="<span class='pill'>👀 Your teacher controls the slides</span>"}
 function roster(){const r=$("#roster");if(!r)return;r.textContent="";const ps=peers.map(pres).filter(p=>p&&p.n);if(!ps.length){r.textContent="Waiting for students…";return}
- ps.forEach(p=>{const x=document.createElement("span"),c=p.sc||{};x.textContent=p.n+" · games "+GM.reduce((a,y)=>a+(c[y.k]||0),0)+" · quiz "+(c.A==null?"–":c.A+"/20");r.appendChild(x)})}
+ ps.forEach(p=>{const x=document.createElement("span"),c=p.sc||{};x.textContent=p.n+" · games "+GM.reduce((a,y)=>a+(c[y.k]||0),0)+" · Q1 "+(c.A==null?"–":c.A+"/20")+" · Q2 "+(c.A2==null?"–":c.A2+"/20");r.appendChild(x)})}
 function go(i){idx=Math.max(0,Math.min(SL.length-1,i));save();ctl();render()}
 function ctl(){if(role=="teacher"&&room)room.emit("ctl",{i:idx,ep}).catch(()=>{});else if(live&&sock&&sock.readyState==1)sock.send(JSON.stringify({t:"ctl",i:idx,ep}))}
 function joinLink(){const u=new URL(location.href);u.pathname="/";u.search="";u.searchParams.set("c",code);return u.href}
@@ -390,7 +561,7 @@ function copyLink(){if(!live||!code)return showText($("#stage"),"Still connectin
  else showText($("#stage"),t);dlSave("student_link.txt",t)}
 function newCode(){if(!live||!sock||sock.readyState!=1)return alert0("Not connected yet.")
  ;sock.send(JSON.stringify({t:"newcode"}))}
-function dlAll(){ /* the server copy is the safe one: it survives restarts and other computers */
+function dlAll(){
  if(live&&PINv&&typeof fetch=="function")fetch("/results.txt",{headers:{"x-pin":PINv}})
   .then(r=>{if(!r.ok)throw new Error("pin");return r.text()}).then(t=>{dlSave("class_results.txt",t);showText($("#stage"),t)}).catch(()=>dlAllLocal());
  else dlAllLocal()}
@@ -401,7 +572,6 @@ function resetAsk(){const c=String(Math.floor(1000+Math.random()*9000));$("#otp"
  $("#otpno").onclick=()=>$("#modal").style.display="none";
  $("#otpok").onclick=()=>{if($("#otpin").value.trim()!==c){$("#otpmsg").textContent="Code doesn’t match. Try again.";return}$("#modal").style.display="none";ep=Date.now();idx=0;save();ctl();render()}}
 
-/* ---- live transport: teacher on /host, students on /?c=CODE (server.js) ---- */
 function gatePIN(){$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">👩‍🏫</div><h1>Teacher PIN</h1><input type="password" id="pi" maxlength="32" autocomplete="current-password" placeholder="Your PIN" style="max-width:320px;text-align:center"><p style="margin-top:12px"><button class="g" id="pu">Open my class</button> <button class="o" id="pb">Student mode</button></p><p id="pmsg" style="color:var(--r);min-height:22px"></p><p style="font-size:14px">Then press 🔗 Student link and open that link on the student computers. Every result is saved on the server and in this browser, so a refresh never loses one.</p></div>`;
  if(PINv)$("#pi").value=PINv;
  const open=()=>{PINv=$("#pi").value.trim();if(!PINv){$("#pmsg").textContent="Type your PIN";return}wr("chp",PINv);connect()};
@@ -427,9 +597,6 @@ function connectStu(){try{sock&&sock.close()}catch(e){}live=false
  sock.onclose=()=>{live=false;if(code)setTimeout(connectStu,3000)}}
 function applyCtl(d){if(!d)return;let ch=false;
  if(st.ep!==d.ep){
-  /* A teacher reset starts a fresh activity, so everyone goes back to the name screen (as the README says).
-     The name is pre-filled from the last one used here, and nothing handed in is lost: it stays in the local
-     vault and on the server, reachable any time with "My saved results". */
   st={name:"",ep:d.ep,sc:{},tx:[]};synced=false;ch=true}
  else if(!st.name&&rd("chn")){st.name=rd("chn");const back=vget(st.name,d.ep);if(back){st.sc=back.sc||{};st.tx=back.tx||[]}ch=true}
  if(!synced){synced=true;ch=true}
@@ -444,12 +611,9 @@ render();
   if(role=="teacher")setInterval(ctl,4000);else save()}
  if(role=="teacher")ctl();render()}catch(e){}})();
 
-/* Hosting mode (Render / teacher laptop): /host asks for the PIN once, /?c=CODE is the student link.
-   Results are kept twice — in this browser (localStorage "chv") and on the server (data/results.json) —
-   so refreshing a page, a teacher reset, or a server restart never throws a class's results away. */
 if(!window.claude){const qp=new URLSearchParams(location.search);
  if(qp.get("c")){code=qp.get("c");wr("chc",code);wr("chr","stu");
-  if(rd("chj")!=code){wr("chj",code);st={name:"",ep:st.ep,sc:{},tx:[]};wr("chs",st)}}   /* a fresh link = a new class: ask for a name again */
+  if(rd("chj")!=code){wr("chj",code);st={name:"",ep:st.ep,sc:{},tx:[]};wr("chs",st)}}
  else if(rd("chc"))code=rd("chc");
  const onHostPage=qp.get("teacher")!=null||/\/host\/?$/i.test(location.pathname);
  if(onHostPage){askPin=true;PINv=qp.get("pin")||rd("chp")||"";if(PINv)connect()}

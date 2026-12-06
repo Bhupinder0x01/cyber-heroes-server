@@ -48,10 +48,11 @@ function flush(){
   fs.writeFileSync(tmp,JSON.stringify({saved:new Date().toISOString(),code,ctl,results:[...vault.values()]},null,1));
   fs.renameSync(tmp,FILE)}catch(e){dirty=true;console.log('Could not save results to '+FILE+': '+e.message)}}
 const reportTxt=p=>{const sc=p.sc||{},ab=sc.AB||[],g=k=>sc[k]==null?'not played':sc[k];
- const games=Object.keys(sc).filter(k=>k!=='A'&&k!=='AB').map(k=>'  '+k+': '+g(k)).join('\n')||'  none';
- const A=sc.A,l=A>=17?['Excellent']:A>=14?['Good']:A>=10?['Average']:A==null?['not submitted']:['Needs attention'];
- return `CYBER SAFETY - DAY 1 RESULT\nStudent: ${p.n}\nSaved: ${new Date(p.ts||Date.now()).toLocaleString()}\n\nGAMES\n${games}\n\nASSESSMENT\nA MCQs: ${ab[0]??'-'}/5\nB Visual: ${ab[1]??'-'}/6\nC Scenarios: ${ab[2]??'-'}/6\nD Short answer: ${ab[3]??'-'}/3\nTOTAL: ${A==null?'not submitted':A+'/20 ('+l[0]+')'}\n\nWRITTEN ANSWERS\nScenario 1: ${(p.tx||[])[0]||'-'}\nScenario 2: ${(p.tx||[])[1]||'-'}\nShort answer: ${(p.tx||[])[2]||'-'}\n`};
-const hasResult=p=>!!(p&&((p.sc&&p.sc.A!=null)||p.raw));
+ const games=Object.keys(sc).filter(k=>k!=='A'&&k!=='A2'&&k!=='AB').map(k=>'  '+k+': '+g(k)).join('\n')||'  none';
+ const A=sc.A,A2=sc.A2,l=A>=17?['Excellent']:A>=14?['Good']:A>=10?['Average']:A==null?['not submitted']:['Needs attention'];
+ const l2=A2>=17?['Excellent']:A2>=13?['Good']:A2>=10?['Average']:A2==null?['not submitted']:['Needs attention'];
+ return `CYBER SAFETY - DAY 1 RESULT\nStudent: ${p.n}\nSaved: ${new Date(p.ts||Date.now()).toLocaleString()}\n\nGAMES\n${games}\n\nASSESSMENT 1 (20 marks)\nA MCQs: ${ab[0]??'-'}/5\nB Visual: ${ab[1]??'-'}/6\nC MCQs: ${ab[2]??'-'}/6\nD Short answer: ${ab[3]??'-'}/3\nTOTAL 1: ${A==null?'not submitted':A+'/20 ('+l[0]+')'}\n\nASSESSMENT 2 (Grade 7 – 20 basic MCQs, 20 marks)\nTOTAL 2: ${A2==null?'not submitted':A2+'/20 ('+l2[0]+')'}\n\nWRITTEN ANSWER (Section D)\nShort answer: ${(p.tx||[])[0]||'-'}\n`};
+const hasResult=p=>!!(p&&((p.sc&&(p.sc.A!=null||p.sc.A2!=null))||p.raw));
 /* Teacher resets start a new episode, and a student then sends an empty presence.
    Never let that empty update throw away a result the student already handed in. */
 function remember(k,p){
