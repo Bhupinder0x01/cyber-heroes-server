@@ -196,11 +196,26 @@ const QC=[
 const QD=[/strong|long|unique|password|ਮਜ਼ਬੂਤ|ਪਾਸਵਰਡ/i,/not share|never share|don.?t share|personal|otp|private|privacy|ਸਾਂਝ|ਨਿੱਜੀ|ਗੋਪਨੀਅ/i,/link|click|phish|suspicious|email|ਲਿੰਕ|ਕਲਿੱਕ|ਸ਼ੱਕੀ|ਈਮੇਲ/i,/mfa|two.?(step|factor)|2fa|ਦੋ-?ਪੜਾ/i,/antivirus|update|official|download|malware|ਐਂਟੀਵਾਇਰਸ|ਅੱਪਡੇਟ|ਡਾਊਨਲੋਡ/i,/report|tell.*(adult|parent|teacher)|trusted|ਰਿਪੋਰਟ|ਮਾਪ|ਅਧਿਆਪਕ|ਵੱਡੇ/i,/stranger|unknown|block|ਅਜਨਬੀ|ਅਣਜਾਣ|ਬਲੌਕ/i,/settings|private account|ਸੈਟਿੰਗ|ਪ੍ਰਾਈਵੇਟ/i];
 
 let role="student",room=null,dl=null,idx=0,ep=0,synced=false,peers=[];
+/* Live hosting (server.js) state: teacher PIN, the student join code, the socket */
+let PINv="",code="",sock=null,live=false,askPin=false,waitMsg="";
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let st=rd("chs")||{name:"",ep:null,sc:{},tx:[]};
 const tm=rd("cht");if(tm){ep=tm.ep||0;idx=tm.idx||0}
-function save(){if(role=="teacher"){wr("cht",{ep,idx});return}wr("chs",st);if(room)room.presence({n:st.name,e:st.ep,sc:st.sc,tx:st.tx}).catch(()=>{})}
+/* Results this computer has handed in: "name|episode" -> {n,sc,tx,ts}. A page refresh, a teacher
+   reset or a dropped connection cannot throw them away, and server.js keeps its own copy too. */
+let V=rd("chv")||{};
+const vkey=(n,e)=>String(n||"").toLowerCase()+"|"+e;
+function vput(name,e,sc,tx){if(!name||!sc||sc.A==null)return;
+ V[vkey(name,e)]={n:name,e:e,sc,tx:tx||[],ts:Date.now()};wr("chv",V);wr("chn",name);
+ const ks=Object.keys(V);if(ks.length>300)ks.map(k=>[k,(V[k]||{}).ts||0]).sort((a,b)=>a[1]-b[1]).slice(0,ks.length-300).forEach(([k])=>delete V[k]);
+ wr("chv",V)}
+const vget=(n,e)=>V[vkey(n,e)];
+const vmine=e=>Object.keys(V).map(k=>V[k]).filter(p=>p&&(e==null||p.e===e)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+function save(){if(role=="teacher"){wr("cht",{ep,idx});return}wr("chs",st);vput(st.name,st.ep,st.sc,st.tx);
+ const p={n:st.name,e:st.ep,sc:st.sc,tx:st.tx,raw:(st.sc&&st.sc.A!=null)?report(st.name,st.sc,st.tx):""};
+ if(room)room.presence(p).catch(()=>{});
+ else if(live&&sock&&sock.readyState==1)sock.send(JSON.stringify({t:"pres",p}))}   /* live hosting: hand the result to the server */
 const lv=t=>t>=17?["Excellent","Strong understanding","🏆"]:t>=14?["Good","Understands most concepts","🌟"]:t>=10?["Average","Needs some improvement","👍"]:["Needs attention","Requires additional teaching","📚"];
 
 const fcs=a=>`<div class="grid fcs">${a.map((x,i)=>`<div class="fc" style="animation-delay:${.1*i}s"><div class="fi"><div class="ff">${x[0]}</div><div class="fb2">${x[1]}</div></div></div>`).join("")}</div><div class="lab">👆 Tap a card to flip it!</div>`;
@@ -332,41 +347,115 @@ function assess(s){
   st.sc.A=a+b+c+d;st.sc.AB=[a,b,c,d];st.tx=tx.map(t=>t.slice(0,300));save();
   scrollTo(0,0);assess(s);if(dl)dl.save({filename:fn(),data:report(st.name,st.sc,st.tx)}).catch(()=>{})}}
 const fn=()=>(st.name||"student").replace(/[^\w-]+/g,"_")+"_cyber_result.txt";
+/* Saving is never left to one place: localStorage (see V above), this browser download, and —
+   when live — the server, which writes every result to data/results.json. */
+function dlSave(name,text){if(dl){dl.save({filename:name,data:text}).catch(()=>showText(null,text));return}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.rel="noopener";
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+ catch(e){showText(null,text)}}   /* some school browsers/webviews block downloads - show it to copy instead */
+function showText(el,text){const box=el||$("#stage");box.innerHTML=`<div class="card"><h2>Copy this</h2><pre></pre></div>`;box.querySelector("pre").textContent=text}
 function report(name,sc,tx){const A=sc.A,l=lv(A||0);const g=k=>sc[k]==null?"not played":sc[k];const ab=sc.AB||[];
  return `CYBER SAFETY – DAY 1 RESULT\nStudent: ${name}\nDate: ${new Date().toLocaleString()}\n\nGAMES\n${GM.map(x=>x.t+": "+g(x.k)+"/"+x.m).join("\n")}\n\nASSESSMENT (auto-scored)\nA MCQs: ${ab[0]??"-"}/5\nB Visual: ${ab[1]??"-"}/6\nC Scenarios: ${ab[2]??"-"}/6\nD Short answer: ${ab[3]??"-"}/3\nTOTAL: ${A??"not submitted"}/20  ${A==null?"":"("+l[0]+" – "+l[1]+")"}\n\nWRITTEN ANSWERS\nScenario 1: ${(tx||[])[0]||"-"}\nScenario 2: ${(tx||[])[1]||"-"}\nShort answer: ${(tx||[])[2]||"-"}\n`}
 function result(s){const A=st.sc.A,l=lv(A),ab=st.sc.AB;s.innerHTML=`<div class="card pop" style="text-align:center"><div class="big">${l[2]}</div><h1>${A} / 20</h1><h2>${l[0]}</h2><p>${l[1]}</p><p>A: ${ab[0]}/5 · B: ${ab[1]}/6 · C: ${ab[2]}/6 · D: ${ab[3]}/3</p><button class="g" id="dlb">📥 Download my result (.txt)</button><div id="pv"></div></div>`;boom(s.querySelector(".big"));
- $("#dlb").onclick=()=>{const t=report(st.name,st.sc,st.tx);const f=()=>{$("#pv").innerHTML="<pre></pre>";$("#pv").firstChild.textContent=t};dl?dl.save({filename:fn(),data:t}).catch(f):f()}}
-function gate(){$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">🐱‍💻</div><h1>Hi! What’s your name?</h1><input type="text" id="ni" maxlength="30" placeholder="Type your name" style="max-width:360px;text-align:center"><p><button class="g" id="go">Let’s go! 🚀</button></p></div>`;
- const g=()=>{const n=$("#ni").value.trim();if(!n)return;st.name=n;save();render()};$("#go").onclick=g;$("#ni").onkeydown=e=>{if(e.key=="Enter")g()}}
+ $("#dlb").onclick=()=>{const t=report(st.name,st.sc,st.tx);$("#pv").innerHTML="<pre></pre>";$("#pv").firstChild.textContent=t;dlSave(fn(),t)}}
+function gate(){const held=rd("chn")||"";$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">🐱‍💻</div><h1>Hi! What’s your name?</h1><input type="text" id="ni" maxlength="30" placeholder="Type your name" style="max-width:360px;text-align:center" value="${esc(held)}"><p style="margin-top:12px"><button class="g" id="go">Let’s go! 🚀</button> <button class="o" id="mine">📚 My saved results</button></p>${held?`<p style="font-size:15px">Already finished? Type the same name and your result comes back.</p>`:""}</div>`;
+ const g=()=>{const n=$("#ni").value.trim();if(!n)return;st.name=n;wr("chn",n);const back=vget(n,ep);if(back){st.sc=back.sc||{};st.tx=back.tx||[];wr("chs",st)}save();render()};
+ $("#go").onclick=g;$("#mine").onclick=mineSheet;$("#ni").onkeydown=e=>{if(e.key=="Enter")g()}}
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+function mineSheet(){const mine=vmine(null);if(!mine.length)return showText($("#stage"),"No results saved on this computer yet.");
+ const t=mine.map(p=>report(p.n,p.sc||{},p.tx||[])).join("\n"+"=".repeat(40)+"\n\n");
+ $("#stage").innerHTML=`<div class="card"><h2>📚 Results saved on this computer (${mine.length})</h2><pre></pre><p><button class="g" id="m1">⬇️ Download all (.txt)</button> <button class="o" id="m2">Back</button></p></div>`;
+ $("#stage").querySelector("pre").textContent=t;$("#m1").onclick=()=>dlSave("my_saved_results.txt",t);$("#m2").onclick=render}
 let GT=[];function render(){GT.forEach(clearInterval);GT=[];window.onHs=null;$("#who").textContent=role=="teacher"?"👩‍🏫 Teacher":(st.name?"🎒 "+st.name:"");
- $("#sync").textContent=role=="teacher"?(room?"🟢 Live • "+peers.filter(p=>p.presence.n).length+" students":"⚪ Not live"):(synced?"🟢 Following teacher":"⚪ Solo mode");
- bar();if(role=="student"&&!st.name)return gate();SL[idx].r($("#stage"))}
-function bar(){const b=$("#bar");
+ $("#sync").textContent=status();bar();if(askPin&&!live)return gatePIN();if(role=="student"&&!st.name)return gate();SL[idx].r($("#stage"))}
+const pres=p=>p&&p.presence?p.presence:p;
+function status(){if(role=="teacher")return live?"🟢 Live • "+peers.map(pres).filter(p=>p&&p.n).length+" students • link code "+code:(waitMsg||"⚪ Not connected");
+ return synced?"🟢 Following teacher":(live?"🟡 Connecting…":"⚪ Solo mode")}
+function bar(){const b=$("#bar");if(askPin&&!live){b.innerHTML="";return}
  if(role=="teacher"){const sel=SL.map((x,i)=>`<option value="${i}"${i==idx?" selected":""}>${x.n}</option>`).join("");
-  b.innerHTML=`<div id="roster"></div><button id="pv0">⬅️</button><select id="jm">${sel}</select><button id="nx0">➡️</button><button class="g" id="dla">📥 All results</button><button class="r" id="rs">🔄 Reset</button>`;
-  $("#pv0").onclick=()=>go(idx-1);$("#nx0").onclick=()=>go(idx+1);$("#jm").onchange=e=>go(+e.target.value);$("#dla").onclick=dlAll;$("#rs").onclick=resetAsk;roster()}
- else if(!synced){b.innerHTML=`<button id="pv0">⬅️ Back</button><button id="nx0">Next ➡️</button>`;$("#pv0").onclick=()=>{idx=Math.max(0,idx-1);render()};$("#nx0").onclick=()=>{idx=Math.min(SL.length-1,idx+1);render()}}
+  b.innerHTML=`<div id="roster"></div><button id="pv0">⬅️</button><select id="jm">${sel}</select><button id="nx0">➡️</button><button class="g" id="lk">🔗 Student link</button>${live?`<button id="nc">🆕 New link</button>`:""}<button class="g" id="dla">📥 All results</button><button class="r" id="rs">🔄 Reset</button>`;
+  $("#pv0").onclick=()=>go(idx-1);$("#nx0").onclick=()=>go(idx+1);$("#jm").onchange=e=>go(+e.target.value);
+  $("#lk").onclick=copyLink;if($("#nc"))$("#nc").onclick=newCode;$("#dla").onclick=dlAll;$("#rs").onclick=resetAsk;roster()}
+ else if(!synced){b.innerHTML=`<button id="pv0">⬅️ Back</button><button id="nx0">Next ➡️</button><button class="o" id="mine2">📚 My saved results</button>`;
+  $("#pv0").onclick=()=>{idx=Math.max(0,idx-1);render()};$("#nx0").onclick=()=>{idx=Math.min(SL.length-1,idx+1);render()};$("#mine2").onclick=mineSheet}
  else b.innerHTML="<span class='pill'>👀 Your teacher controls the slides</span>"}
-function roster(){const r=$("#roster");if(!r)return;r.textContent="";const ps=peers.filter(p=>p.presence.n);if(!ps.length){r.textContent="Waiting for students…";return}
- ps.forEach(p=>{const x=document.createElement("span"),c=p.presence.sc||{};x.textContent=p.presence.n+" · games "+GM.reduce((a,x)=>a+(c[x.k]||0),0)+" · quiz "+(c.A==null?"–":c.A+"/20");r.appendChild(x)});$("#sync").textContent="🟢 Live • "+ps.length+" students"}
+function roster(){const r=$("#roster");if(!r)return;r.textContent="";const ps=peers.map(pres).filter(p=>p&&p.n);if(!ps.length){r.textContent="Waiting for students…";return}
+ ps.forEach(p=>{const x=document.createElement("span"),c=p.sc||{};x.textContent=p.n+" · games "+GM.reduce((a,y)=>a+(c[y.k]||0),0)+" · quiz "+(c.A==null?"–":c.A+"/20");r.appendChild(x)})}
 function go(i){idx=Math.max(0,Math.min(SL.length-1,i));save();ctl();render()}
-function ctl(){if(role=="teacher"&&room)room.emit("ctl",{i:idx,ep}).catch(()=>{})}
-function dlAll(){const ps=peers.filter(p=>p.presence.n);if(!ps.length)return alert0("No student results yet.");
- const t=ps.map(p=>report(p.presence.n,p.presence.sc||{},p.presence.tx)).join("\n"+"=".repeat(40)+"\n\n");
- const f=()=>{const m=$("#stage");m.innerHTML="<div class='card'><h2>Copy all results</h2><pre></pre></div>";m.querySelector("pre").textContent=t};
- dl?dl.save({filename:"class_results.txt",data:t}).catch(f):f()}
+function ctl(){if(role=="teacher"&&room)room.emit("ctl",{i:idx,ep}).catch(()=>{});else if(live&&sock&&sock.readyState==1)sock.send(JSON.stringify({t:"ctl",i:idx,ep}))}
+function joinLink(){const u=new URL(location.href);u.pathname="/";u.search="";u.searchParams.set("c",code);return u.href}
+function copyLink(){if(!live||!code)return showText($("#stage"),"Still connecting — the student link needs the live join code.");
+ const u=joinLink(),t="Cyber Heroes – student link\n"+u+"\nOpen this on every student computer.\n";
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>{const r=$("#roster");if(r)r.textContent="✅ Copied: "+u}).catch(()=>showText($("#stage"),t));
+ else showText($("#stage"),t);dlSave("student_link.txt",t)}
+function newCode(){if(!live||!sock||sock.readyState!=1)return alert0("Not connected yet.")
+ ;sock.send(JSON.stringify({t:"newcode"}))}
+function dlAll(){ /* the server copy is the safe one: it survives restarts and other computers */
+ if(live&&PINv&&typeof fetch=="function")fetch("/results.txt",{headers:{"x-pin":PINv}})
+  .then(r=>{if(!r.ok)throw new Error("pin");return r.text()}).then(t=>{dlSave("class_results.txt",t);showText($("#stage"),t)}).catch(()=>dlAllLocal());
+ else dlAllLocal()}
+function dlAllLocal(){const ps=peers.map(pres).filter(p=>p&&p.n);if(!ps.length)return showText($("#stage"),"No student results yet.")
+ ;const t=ps.map(p=>report(p.n,p.sc||{},p.tx||[])).join("\n"+"=".repeat(40)+"\n\n");dlSave("class_results.txt",t);showText($("#stage"),t)}
 function alert0(m){const r=$("#roster");if(r)r.textContent=m}
 function resetAsk(){const c=String(Math.floor(1000+Math.random()*9000));$("#otp").textContent=c;$("#otpin").value="";$("#otpmsg").textContent="";$("#modal").style.display="flex";
  $("#otpno").onclick=()=>$("#modal").style.display="none";
  $("#otpok").onclick=()=>{if($("#otpin").value.trim()!==c){$("#otpmsg").textContent="Code doesn’t match. Try again.";return}$("#modal").style.display="none";ep=Date.now();idx=0;save();ctl();render()}}
 
+/* ---- live transport: teacher on /host, students on /?c=CODE (server.js) ---- */
+function gatePIN(){$("#stage").innerHTML=`<div class="card pop" style="text-align:center"><div class="big">👩‍🏫</div><h1>Teacher PIN</h1><input type="password" id="pi" maxlength="32" autocomplete="current-password" placeholder="Your PIN" style="max-width:320px;text-align:center"><p style="margin-top:12px"><button class="g" id="pu">Open my class</button> <button class="o" id="pb">Student mode</button></p><p id="pmsg" style="color:var(--r);min-height:22px"></p><p style="font-size:14px">Then press 🔗 Student link and open that link on the student computers. Every result is saved on the server and in this browser, so a refresh never loses one.</p></div>`;
+ if(PINv)$("#pi").value=PINv;
+ const open=()=>{PINv=$("#pi").value.trim();if(!PINv){$("#pmsg").textContent="Type your PIN";return}wr("chp",PINv);connect()};
+ $("#pu").onclick=open;$("#pb").onclick=()=>{askPin=false;wr("chr","stu");role="student";render()};$("#pi").onkeydown=e=>{if(e.key=="Enter")open()}}
+function wsUrl(q){return (location.protocol=="https:"?"wss://":"ws://")+location.host+"/ws?"+q}
+function connect(){try{sock&&sock.close()}catch(e){}live=false
+ sock=new WebSocket(wsUrl("role=host&pin="+encodeURIComponent(PINv)));
+ sock.onopen=()=>{role="teacher";askPin=false;live=true;wr("chr","teacher");render()};
+ sock.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+  if(m.t=="code"){code=m.code||code;wr("chc",code);render()}
+  else if(m.t=="ctl")applyCtl(m);
+  else if(m.t=="peers"){peers=m.list||[];roster()}
+  else if(m.t=="bad"){askPin=true;live=false;wr("chp","");$("#stage").innerHTML=`<div class="card"><h2>Wrong PIN</h2><p>Check the TEACHER_PIN you set on your hosting platform (or the one you started the server with) and try again.</p></div>`}};
+ sock.onclose=()=>{live=false;if(askPin)return;if(role=="teacher"){waitMsg="⚪ Reconnecting…";render();setTimeout(connect,2500)}};
+ sock.onerror=()=>{try{sock.close()}catch(e){}}}
+function connectStu(){try{sock&&sock.close()}catch(e){}live=false
+ sock=new WebSocket(wsUrl("c="+encodeURIComponent(code)));
+ sock.onopen=()=>{live=true;save();render()};
+ sock.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+  if(m.t=="ctl")applyCtl(m);
+  else if(m.t=="replaced"){live=false;wr("chc","");$("#stage").innerHTML=`<div class="card"><h2>New link issued 🔗</h2><p>This link is no longer active. Ask your teacher for the new student link. Your saved result is safe — press 📚 My saved results.</p></div>`}
+  else if(m.t=="bad"){live=false;wr("chc","");$("#stage").innerHTML=`<div class="card"><h2>This link is old</h2><p>Ask your teacher for the current 🔗 student link. Your saved result is safe — press 📚 My saved results.</p></div>`}};
+ sock.onclose=()=>{live=false;if(code)setTimeout(connectStu,3000)}}
+function applyCtl(d){if(!d)return;let ch=false;
+ if(st.ep!==d.ep){
+  /* A teacher reset starts a fresh activity, so everyone goes back to the name screen (as the README says).
+     The name is pre-filled from the last one used here, and nothing handed in is lost: it stays in the local
+     vault and on the server, reachable any time with "My saved results". */
+  st={name:"",ep:d.ep,sc:{},tx:[]};synced=false;ch=true}
+ else if(!st.name&&rd("chn")){st.name=rd("chn");const back=vget(st.name,d.ep);if(back){st.sc=back.sc||{};st.tx=back.tx||[]}ch=true}
+ if(!synced){synced=true;ch=true}
+ if(typeof d.i=="number"&&d.i!==idx){idx=d.i;ch=true}
+ if(ch)render()}
+
 render();
 (async()=>{try{const c=window.claude;if(!c)return;const u=await c.use("user");if(u&&await u.canEdit())role="teacher";
  dl=await c.use("downloads");room=await c.use("room");
  if(room){room.onPeers(ch=>{peers=ch.peers;if(role=="teacher"){roster();if(ch.joined.length)ctl()}});
-  room.on("ctl",m=>{if(m.isMe||role=="teacher")return;const d=m.data||{};let ch=false;
-   if(st.ep!==d.ep){if(st.ep!=null)st={name:"",ep:d.ep,sc:{},tx:[]};else st.ep=d.ep;save();ch=true}
-   if(!synced){synced=true;ch=true}if(d.i!==idx&&typeof d.i=="number"){idx=d.i;ch=true}if(ch)render()});
+  room.on("ctl",m=>{if(m.isMe||role=="teacher")return;applyCtl(m.data||{})});
   if(role=="teacher")setInterval(ctl,4000);else save()}
  if(role=="teacher")ctl();render()}catch(e){}})();
+
+/* Hosting mode (Render / teacher laptop): /host asks for the PIN once, /?c=CODE is the student link.
+   Results are kept twice — in this browser (localStorage "chv") and on the server (data/results.json) —
+   so refreshing a page, a teacher reset, or a server restart never throws a class's results away. */
+if(!window.claude){const qp=new URLSearchParams(location.search);
+ if(qp.get("c")){code=qp.get("c");wr("chc",code);wr("chr","stu");
+  if(rd("chj")!=code){wr("chj",code);st={name:"",ep:st.ep,sc:{},tx:[]};wr("chs",st)}}   /* a fresh link = a new class: ask for a name again */
+ else if(rd("chc"))code=rd("chc");
+ const onHostPage=qp.get("teacher")!=null||/\/host\/?$/i.test(location.pathname);
+ if(onHostPage){askPin=true;PINv=qp.get("pin")||rd("chp")||"";if(PINv)connect()}
+ else if(code&&rd("chr")=="stu")connectStu();
+ render();
+ if(role=="teacher")setInterval(ctl,4000);else setInterval(save,8000);
+ window.addEventListener("pagehide",()=>{save();try{sock&&sock.close()}catch(e){}});
+}
 </script></body></html>
